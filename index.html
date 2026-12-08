@@ -437,8 +437,8 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.96fr 1.12fr;
-      gap: clamp(24px, 4vw, 48px);
+      grid-template-columns: 0.90fr 1.24fr;
+      gap: clamp(20px, 3.4vw, 40px);
       align-items: center;
     }
     .hero-copy {
@@ -450,9 +450,9 @@
       z-index: 2;
     }
     .hero-copy h1 {
-      font-size: clamp(29px, 3.35vw, 44px);
+      font-size: clamp(27px, 2.95vw, 40px);
       font-weight: 600;
-      line-height: 1.22;
+      line-height: 1.24;
       color: var(--ink);
     }
     .hero-lead {
@@ -481,93 +481,67 @@
     .hero-trust span { display: inline-flex; align-items: center; gap: 5px; }
     .hero-trust strong { font-family: var(--price-font); font-weight: 700; color: var(--ink); }
 
-    /* 4-Tile Editorial Creation Overview Collage */
-    .hero-collage {
+    /* Background-Removed Kids & Cardboard Creations Editorial Cutout Collage */
+    .hero-collage-cutout {
       position: relative;
-      display: grid;
-      grid-template-columns: 1.14fr 0.86fr;
-      grid-template-rows: 205px 195px;
-      gap: 12px;
-    }
-    .collage-tile {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--paper-warm);
-      box-shadow: var(--sh-sheet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      display: block;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .collage-tile:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--sh-apple-float);
-    }
-    .collage-tile img {
+    .hero-collage-cutout img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 680px;
+      height: auto;
       display: block;
+      filter: drop-shadow(0 16px 26px rgba(42, 32, 18, 0.11));
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .collage-tile.tile-main { grid-row: 1 / 2; }
-    .collage-tile.tile-tall { grid-row: 1 / 2; }
-    .collage-cap {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--ink);
-      font-family: var(--hand-hl);
-      font-size: 15.5px;
-      line-height: 1.15;
-      padding: 4px 11px;
-      border-radius: var(--r-pill);
-      box-shadow: 0 4px 12px rgba(28, 27, 26, 0.1);
-    }
-    .collage-tape {
-      position: absolute;
-      top: -9px;
-      left: 26%;
-      width: 72px;
-      height: 22px;
-      transform: rotate(-3.5deg);
-      background: rgba(214, 179, 132, 0.62);
-      border-left: 1px dashed rgba(124, 86, 40, 0.28);
-      border-right: 1px dashed rgba(124, 86, 40, 0.28);
-      z-index: 4;
-      pointer-events: none;
+    .hero-collage-cutout:hover img {
+      transform: translateY(-4px);
     }
 
     /* =======================================================
-       3. SAGE TRUST SAFETY BANNER WITH EMBEDDED RUB-ON-HAND VIDEO (#SAFETY)
-          + TYPEHEIST-STYLE HORIZONTAL PORTRAIT VIDEO CARDS (#REELS)
+       3. INTERLOCKING L-SHAPED SAGE TRUST SAFETY (#SAFETY)
+          + FULL-WIDTH PORTRAIT CREATION VIDEO STRIP (#REELS)
        ======================================================= */
-    .safety-band {
-      padding: 6px 0 clamp(26px, 3.2vw, 38px);
+    .safety-reels-sec {
+      padding: 6px 0 clamp(54px, 6vw, 76px);
+      overflow: hidden;
     }
-    .sage-banner {
-      background: var(--sage-bg);
-      border-radius: var(--r-xl);
-      padding: clamp(24px, 3.4vw, 34px) clamp(22px, 3.6vw, 38px);
+    .safety-l-grid {
       display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      grid-template-rows: auto auto;
+      align-items: stretch;
+    }
+    .sage-arm {
+      grid-column: 1;
+      grid-row: 1;
+      background: var(--sage-bg);
+      border-radius: 32px 0 0 32px;
+      padding: clamp(28px, 3.2vw, 38px) clamp(26px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sage-pillar {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      background: var(--sage-bg);
+      border-radius: 0 32px 32px 32px;
+      padding: 24px 24px 24px 20px;
+      display: flex;
       align-items: center;
-      gap: clamp(22px, 3.5vw, 40px);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: center;
     }
-    .sage-banner:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--sh-apple-float);
-    }
-    .sage-copy { max-width: 640px; }
+    .sage-copy { max-width: 680px; }
     .sage-top-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .sage-pill {
       display: inline-block;
@@ -605,17 +579,16 @@
     .sage-copy p {
       font-size: 15px;
       color: #344C28;
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
-    /* Embedded Full IG Safety Proof Video Inside Sage Trust Card */
+    /* Embedded Full IG Safety Proof Video Inside Right Green Pillar */
     .sage-video-box {
       position: relative;
       width: 100%;
-      max-width: 248px;
-      justify-self: end;
-      aspect-ratio: 3 / 4;
-      border-radius: 20px;
+      max-width: 272px;
+      aspect-ratio: 9 / 14;
+      border-radius: 22px;
       overflow: hidden;
       background: #23331A;
       box-shadow: 0 12px 28px rgba(34, 59, 23, 0.16);
@@ -665,46 +638,42 @@
       cursor: pointer;
     }
 
-    /* Typeheist-Inspired Asymmetric Portrait Video Showcase Strip (Directly Beneath Safety!) */
-    .reels-sec {
-      padding: clamp(20px, 3vw, 38px) 0 clamp(54px, 6vw, 76px);
-      overflow: hidden;
-    }
-    .reels-layout {
-      display: grid;
-      grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
-      gap: clamp(26px, 4vw, 48px);
-      align-items: start;
-    }
-    .reels-intro {
-      padding-top: 8px;
+    /* Bottom-Left White Cutout Notch Nestled Under Green Safety Arm (With Smooth 32px Concave Fillet!) */
+    .reels-notch {
+      grid-column: 1;
+      grid-row: 2;
+      position: relative;
+      padding: 34px 44px 18px 4px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
     }
-    .reels-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--vermilion-soft);
-      color: var(--vermilion);
-      display: grid;
-      place-items: center;
+    .sage-fillet {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 32px;
+      height: 32px;
+      display: block;
+      pointer-events: none;
     }
-    .reels-intro h2 {
-      font-size: clamp(28px, 3.1vw, 38px);
+    .reels-notch h2 {
+      font-size: clamp(26px, 2.9vw, 36px);
       font-weight: 600;
-      line-height: 1.18;
+      line-height: 1.2;
       color: var(--ink);
     }
-    .reels-intro p {
+    .reels-notch p {
       font-size: 15px;
       color: var(--muted);
       line-height: 1.65;
-      max-width: 28ch;
+      max-width: 56ch;
     }
+
+    /* Full-Width Horizontal Portrait Creation Video Strip Directly Below L-Card */
     .reels-stage {
+      margin-top: 24px;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -712,7 +681,7 @@
     }
     .reels-track {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
@@ -722,7 +691,7 @@
     .reels-track::-webkit-scrollbar { display: none; }
     .reel-card {
       position: relative;
-      flex: 0 0 264px;
+      flex: 0 0 286px;
       aspect-ratio: 9 / 14.2;
       border-radius: 26px;
       overflow: hidden;
@@ -1060,10 +1029,10 @@
       transition: opacity 0.22s ease;
     }
 
-    /* Full-bleed edge-to-edge 3D canvas running flush to bottom edge behind translucent bar! */
+    /* Exact hakoni.pages.dev framing: starts cleanly below .build3d-cap via fitBench(), runs flush to bottom: 0 (no cutoff gap!) */
     #bench3d {
       position: absolute;
-      inset: 0;
+      inset: 190px 0 0;
     }
     #bench3d canvas { display: block; width: 100% !important; height: 100% !important; }
     .studio3d-fallback {
@@ -2409,9 +2378,14 @@
     @media (max-width: 1040px) {
       .refill-grid, .proj3d-grid, .grow-grid, .reviews-row { grid-template-columns: 1fr; }
       .preorder-ticket { grid-template-columns: 1fr; }
-      .reels-layout { grid-template-columns: 1fr; gap: 22px; }
-      .sage-banner { grid-template-columns: 1fr; }
-      .sage-video-box { justify-self: center; max-width: 280px; }
+    }
+    @media (max-width: 920px) {
+      .safety-l-grid { grid-template-columns: 1fr; }
+      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 22px 18px; }
+      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 22px 26px; }
+      .sage-video-box { max-width: 280px; }
+      .reels-notch { grid-column: 1; grid-row: 3; padding: 34px 0 6px; }
+      .sage-fillet { display: none; }
     }
     @media (max-width: 960px) {
       /* Mobile Segmented Set Switcher -> 1 Focused Card in View = Crisp Comparison + Prominent CTA! */
@@ -2444,8 +2418,7 @@
       .hero-copy h1 { font-size: clamp(26px, 7.2vw, 34px); }
       .hero-actions { width: 100%; }
       .hero-actions .btn { flex: 1; min-width: 146px; padding: 0 16px; }
-      .hero-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 156px 148px; gap: 9px; }
-      .collage-cap { font-size: 13.5px; left: 8px; bottom: 8px; padding: 3px 9px; }
+      .hero-collage-cutout img { max-width: 100%; }
       .reel-card { flex: 0 0 232px; }
 
       .tool-float-item { width: 310px; }
@@ -2454,7 +2427,7 @@
       .build3d-sec { scroll-margin-top: 60px; }
       .build3d-track { height: 320vh; }
       .build3d-sticky { top: 60px; height: calc(100svh - 60px); }
-      #bench3d { inset: 0; }
+      #bench3d { top: 160px; bottom: -12vh; }
       .b3d-hint { display: none; }
       .preorder-book-card { flex-direction: column; text-align: center; gap: 12px; }
       .preorder-book-card img { width: 152px; height: 166px; }
@@ -2568,127 +2541,111 @@
           </div>
         </div>
 
-        <div class="hero-collage" aria-label="ภาพรวมผลงานจริงที่สร้างจากกล่องกระดาษ">
-          <div class="collage-tape" aria-hidden="true"></div>
-          <a href="#reels" class="collage-tile tile-main">
-            <img src="assets/kid-antlers.png" alt="หมวกและเกราะนักผจญภัยทำจากกล่องกระดาษ">
-            <span class="collage-cap">หมวก &amp; เกราะสวมได้</span>
-          </a>
-          <a href="#reels" class="collage-tile tile-tall">
-            <img src="assets/reels/hero-dino-head.jpg" alt="หัวจระเข้ยักษ์ทำจากกล่องกระดาษสวมเล่นได้">
-            <span class="collage-cap">หัวจระเข้ยักษ์สวมได้</span>
-          </a>
-          <a href="#reels" class="collage-tile">
-            <img src="assets/reels/hero-build-jetpack.jpg" alt="เด็กกำลังตัดและประกอบกล่องพัสดุด้วยสกรูสีฟ้า">
-            <span class="collage-cap">ตัดประกอบเองจากกล่องพัสดุ</span>
-          </a>
-          <a href="#reels" class="collage-tile">
-            <img src="assets/reels/hero-wings-boy.jpg" alt="เด็กยิ้มสวมหมวกและปีกอวกาศทำจากกล่องกระดาษ" style="object-position:center 20%;">
-            <span class="collage-cap">ปีกอวกาศสวมได้จริง</span>
-          </a>
-        </div>
+        <a href="#reels" class="hero-collage-cutout" aria-label="ภาพรวมเด็กๆ กับผลงานจริงที่สร้างจากกล่องกระดาษ">
+          <img src="assets/hero-kids-collage.png" alt="รวมภาพเด็กๆ กับผลงานจริงจากกล่องกระดาษ ทั้งปีกอวกาศ หัวจระเข้ หมวกเกราะ เฮลิคอปเตอร์ จรวดยักษ์ และหอคอยลูกแก้ว" width="1240" height="702">
+        </a>
       </div>
 
       <div class="roller-indent" style="margin-top:clamp(24px,3.6vw,40px);" aria-hidden="true"><div class="roller-slots"></div></div>
     </div>
   </section>
 
-  <!-- 3. SAGE TRUST SAFETY BANNER WITH EMBEDDED RUB-ON-HAND PROOF VIDEO (#SAFETY) -->
-  <section class="safety-band paper-grain" id="safety">
+  <!-- 3. INTERLOCKING L-SHAPED SAGE TRUST SAFETY (#SAFETY) + FULL-WIDTH CREATION VIDEO STRIP (#REELS) -->
+  <section class="safety-reels-sec paper-grain" id="safety" aria-label="ความปลอดภัยและวิดีโอรวมผลงานจริง">
     <div class="wrap">
-      <div class="sage-banner">
-        <div class="sage-copy">
-          <div class="sage-top-row">
-            <span class="sage-pill">ปลอดภัยสำหรับเด็ก</span>
-            <div class="sage-badges" aria-label="เหมาะสำหรับอายุ 4 ปีขึ้นไป ปลอดภัยสำหรับเด็ก">
-              <span class="sage-badge-dot" style="background:#1C1B1A;">4+</span>
-              <span class="sage-badge-dot" style="background:#E54D2E;">SAFE</span>
+      <div class="safety-l-grid">
+        <div class="sage-arm">
+          <div class="sage-copy">
+            <div class="sage-top-row">
+              <span class="sage-pill">ปลอดภัยสำหรับเด็ก</span>
+              <div class="sage-badges" aria-label="เหมาะสำหรับอายุ 4 ปีขึ้นไป ปลอดภัยสำหรับเด็ก">
+                <span class="sage-badge-dot" style="background:#1C1B1A;">4+</span>
+                <span class="sage-badge-dot" style="background:#E54D2E;">SAFE</span>
+              </div>
+            </div>
+            <h2>ออกแบบอย่างใส่ใจ อุปกรณ์ขอบมน ไม่มีคมแหลม</h2>
+            <p>ใบเลื่อยฟันถี่สำหรับตัดกระดาษลูกฟูกโดยเฉพาะ ทดสอบถูกับผิวมือได้โดยไม่บาดผิว ลูกกลิ้งกดรอยพับไร้ใบมีด ไขควงและสกรูพลาสติก ABS หนาแข็งแรง ขอบมนทุกชิ้น ออกแบบให้เด็กจับถนัดและนำกลับมาใช้ซ้ำได้อย่างมั่นใจ</p>
+          </div>
+        </div>
+
+        <div class="sage-pillar">
+          <div class="sage-video-box" id="safetyVidBox" role="button" tabindex="0" aria-label="เล่นหรือหยุดวิดีโอทดสอบความปลอดภัยเต็มคลิป">
+            <video id="safetyRubVid" src="assets/reels/DfLRpxdTNb7.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="sage-video-pill">ทดสอบใช้งานจริง · ปลอดภัย</span>
+            <div class="sage-video-ctrls">
+              <button type="button" class="sage-video-toggle" id="safetyMuteBtn" aria-label="เปิดหรือปิดเสียงวิดีโอ">🔇</button>
+              <button type="button" class="sage-video-toggle" id="safetyVidBtn" aria-label="หยุดหรือเล่นวิดีโอ">⏸</button>
             </div>
           </div>
-          <h2>ออกแบบอย่างใส่ใจ อุปกรณ์ขอบมน ไม่มีคมแหลม</h2>
-          <p>ใบเลื่อยฟันถี่สำหรับตัดกระดาษลูกฟูกโดยเฉพาะ ทดสอบถูกับผิวมือได้โดยไม่บาดผิว ลูกกลิ้งกดรอยพับไร้ใบมีด ไขควงและสกรูพลาสติก ABS หนาแข็งแรง ขอบมนทุกชิ้น ออกแบบให้เด็กจับถนัดและนำกลับมาใช้ซ้ำได้อย่างมั่นใจ</p>
         </div>
 
-        <div class="sage-video-box" id="safetyVidBox" role="button" tabindex="0" aria-label="เล่นหรือหยุดวิดีโอทดสอบความปลอดภัยเต็มคลิป">
-          <video id="safetyRubVid" src="assets/reels/DfLRpxdTNb7.mp4" muted loop playsinline preload="metadata"></video>
-          <span class="sage-video-pill">ทดสอบใช้งานจริง · ปลอดภัย</span>
-          <div class="sage-video-ctrls">
-            <button type="button" class="sage-video-toggle" id="safetyMuteBtn" aria-label="เปิดหรือปิดเสียงวิดีโอ">🔇</button>
-            <button type="button" class="sage-video-toggle" id="safetyVidBtn" aria-label="หยุดหรือเล่นวิดีโอ">⏸</button>
-          </div>
+        <div class="reels-notch" id="reels">
+          <svg class="sage-fillet" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M 0 0 L 32 0 L 32 32 A 32 32 0 0 0 0 0 Z" fill="#D5E4C5"/>
+          </svg>
+          <h2>กล่องใบเดียว สร้างได้แค่ไหน?</h2>
+          <p>รวมผลงานจริงที่เด็กๆ ตัด พับ และขันสกรู ขึ้นเองจากกล่องพัสดุ ทั้งปีกอวกาศ จรวด เกมเล่นจริง บ้านหลังใหญ่ และอีกมากมาย — แตะเล่นได้ทุกการ์ด</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 3B. TYPEHEIST-STYLE HORIZONTAL PORTRAIT CREATION VIDEO CARDS (#REELS) -->
-  <section class="reels-sec paper-grain" id="reels" aria-label="วิดีโอรวมผลงานจริงจากกล่องกระดาษ">
-    <div class="wrap">
-      <div class="reels-layout">
-        <div class="reels-intro">
-          <h2>กล่องใบเดียว<br>สร้างได้จริงแค่ไหน?</h2>
-          <p>รวมผลงานจริงที่เด็กๆ ตัด พับ และขันสกรูขึ้นเองจากกล่องพัสดุ ทั้งปีกอวกาศ จรวด เกมเล่นจริง และบ้านหลังใหญ่ — แตะเล่นได้ทุกการ์ด</p>
+      <div class="reels-stage">
+        <div class="reels-track" id="reelsTrack">
+          <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างปีกอวกาศสวมวิ่งได้">
+            <span class="reel-tag">ผลงานจริง · ปีกอวกาศ</span>
+            <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
+            <video src="assets/reels/Db6YoF9iJt1.mp4" poster="assets/reels/hero-wings-boy.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="reel-scrim-top" aria-hidden="true"></div>
+            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="reel-scrim-bot">
+              <strong>ปีกอวกาศจากกล่องพัสดุ</strong>
+              <span>ขันสกรูประกอบเอง ทาสี แล้วสวมวิ่งในสวนได้จริง</span>
+            </div>
+          </article>
+
+          <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ 10 ไอเดียสร้างจากกล่องกระดาษ">
+            <span class="reel-tag">ผลงานจริง · 10 ไอเดีย</span>
+            <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
+            <video src="assets/reels/DbOu0AeBjt-.mp4" poster="assets/reels/hero-big-rocket.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="reel-scrim-top" aria-hidden="true"></div>
+            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="reel-scrim-bot">
+              <strong>จรวดยักษ์ ยาน UFO และอีกเพียบ</strong>
+              <span>เปลี่ยนกล่องเหลือใช้เป็นของเล่นที่ลูกภาคภูมิใจ</span>
+            </div>
+          </article>
+
+          <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างเกมหยอดเหรียญจากกล่องกระดาษ">
+            <span class="reel-tag is-sage">สร้างเป็นเกมเล่นได้</span>
+            <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
+            <video src="assets/reels/Dgg9KLyqt-j.mp4" poster="assets/reels/poster-game.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="reel-scrim-top" aria-hidden="true"></div>
+            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="reel-scrim-bot">
+              <strong>บอร์ดเกมหยอดเหรียญจากกล่อง</strong>
+              <span>ใช้สกรูทำหมุดเด้ง สร้างเกมเล่นแข่งกันได้ทั้งครอบครัว</span>
+            </div>
+          </article>
+
+          <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างบ้านกล่องยักษ์ในสวน">
+            <span class="reel-tag">ผลงานจริง · บ้านในสวน</span>
+            <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
+            <video src="assets/reels/Da7v9SAx0Uo.mp4" poster="assets/reels/poster-house.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="reel-scrim-top" aria-hidden="true"></div>
+            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="reel-scrim-bot">
+              <strong>บ้านกล่องหลังใหญ่ทำด้วยกัน</strong>
+              <span>ประกอบผนัง ประตู และวาดลวดลายสีเทียนทั้งครอบครัว</span>
+            </div>
+          </article>
         </div>
 
-        <div class="reels-stage">
-          <div class="reels-track" id="reelsTrack">
-            <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างปีกอวกาศสวมวิ่งได้">
-              <span class="reel-tag">ผลงานจริง · ปีกอวกาศ</span>
-              <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
-              <video src="assets/reels/Db6YoF9iJt1.mp4" poster="assets/reels/hero-wings-boy.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="reel-scrim-top" aria-hidden="true"></div>
-              <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <div class="reel-scrim-bot">
-                <strong>ปีกอวกาศจากกล่องพัสดุ</strong>
-                <span>ขันสกรูประกอบเอง ทาสี แล้วสวมวิ่งในสวนได้จริง</span>
-              </div>
-            </article>
-
-            <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ 10 ไอเดียสร้างจากกล่องกระดาษ">
-              <span class="reel-tag">ผลงานจริง · 10 ไอเดีย</span>
-              <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
-              <video src="assets/reels/DbOu0AeBjt-.mp4" poster="assets/reels/hero-big-rocket.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="reel-scrim-top" aria-hidden="true"></div>
-              <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <div class="reel-scrim-bot">
-                <strong>จรวดยักษ์ ยาน UFO และอีกเพียบ</strong>
-                <span>เปลี่ยนกล่องเหลือใช้เป็นของเล่นที่ลูกภาคภูมิใจ</span>
-              </div>
-            </article>
-
-            <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างเกมหยอดเหรียญจากกล่องกระดาษ">
-              <span class="reel-tag is-sage">สร้างเป็นเกมเล่นได้</span>
-              <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
-              <video src="assets/reels/Dgg9KLyqt-j.mp4" poster="assets/reels/poster-game.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="reel-scrim-top" aria-hidden="true"></div>
-              <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <div class="reel-scrim-bot">
-                <strong>บอร์ดเกมหยอดเหรียญจากกล่อง</strong>
-                <span>ใช้สกรูทำหมุดเด้ง สร้างเกมเล่นแข่งกันได้ทั้งครอบครัว</span>
-              </div>
-            </article>
-
-            <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างบ้านกล่องยักษ์ในสวน">
-              <span class="reel-tag">ผลงานจริง · บ้านในสวน</span>
-              <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
-              <video src="assets/reels/Da7v9SAx0Uo.mp4" poster="assets/reels/poster-house.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="reel-scrim-top" aria-hidden="true"></div>
-              <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              <div class="reel-scrim-bot">
-                <strong>บ้านกล่องหลังใหญ่ทำด้วยกัน</strong>
-                <span>ประกอบผนัง ประตู และวาดลวดลายสีเทียนทั้งครอบครัว</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="reels-nav-row">
-            <button type="button" class="reels-arrow-btn" id="reelsPrev" aria-label="เลื่อนดูวิดีโอก่อนหน้า">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            </button>
-            <button type="button" class="reels-arrow-btn" id="reelsNext" aria-label="เลื่อนดูวิดีโอถัดไป">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-          </div>
+        <div class="reels-nav-row">
+          <button type="button" class="reels-arrow-btn" id="reelsPrev" aria-label="เลื่อนดูวิดีโอก่อนหน้า">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button type="button" class="reels-arrow-btn" id="reelsNext" aria-label="เลื่อนดูวิดีโอถัดไป">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -3484,9 +3441,9 @@
         });
       }
 
-      if (sec) {
+      if (track) {
         const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseAll(null); }, { threshold: 0.05 });
-        io.observe(sec);
+        io.observe(track);
       }
       document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(null); });
 
@@ -3898,9 +3855,18 @@
     }
 
     const benchHost = document.getElementById('bench3d');
-    // Full-screen flush bottom framing: canvas fills 100% of .build3d-sticky, opts.drop pushes 3D car cleanly to bottom edge with all left/right parts fully inside frame!
+    const build3dCap = document.querySelector('.build3d-cap');
+    // Exact hakoni.pages.dev 1:1 framing: starts 16px below caption, runs flush to bottom: 0, exact zoom 0.76 (desktop) / 0.95 (mobile)!
+    const fitBench = () => {
+      if (!build3dCap || !benchHost) return;
+      benchHost.style.top = Math.round(build3dCap.offsetTop + build3dCap.offsetHeight + 16) + 'px';
+    };
+    fitBench();
+    window.addEventListener('resize', fitBench, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBench);
+
     const three = (window.THREE && window.gsap && window.make3D)
-      ? window.make3D(benchHost, { build: true, zoom: innerWidth > 860 ? 0.88 : 0.94, drop: innerWidth > 860 ? 0.16 : 0.08 })
+      ? window.make3D(benchHost, { build: true, zoom: innerWidth > 860 ? 0.76 : 0.95, lift: innerWidth > 860 ? 0 : 0.12 })
       : null;
 
     if (!three) {
