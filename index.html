@@ -454,6 +454,16 @@
       position: relative;
       z-index: 2;
     }
+    .hero-kicker {
+      font-size: 21px;
+      color: var(--vermilion);
+    }
+    .hero-kicker .hk-br { display: none; }
+    @media (max-width: 1040px) {
+      .hero-kicker { line-height: 1.32; }
+      .hero-kicker .hk-dash { display: none; }
+      .hero-kicker .hk-br { display: inline; }
+    }
     .hero-copy h1 {
       font-size: clamp(26px, 2.65vw, 37px);
       font-weight: 600;
@@ -2794,7 +2804,7 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="hand-hl" style="font-size:21px;color:var(--vermilion);">ตัด · พับ · ขันสกรู — สำหรับนักประดิษฐ์ตัวน้อย</span>
+          <span class="hand-hl hero-kicker">ตัด · พับ · ขันสกรู<span class="hk-dash"> — </span><br class="hk-br">สำหรับนักประดิษฐ์ตัวน้อย</span>
           <h1>
             เปลี่ยนกล่องพัสดุในบ้าน<br>
             เป็น<span class="crayon-u">ของเล่นที่ลูกสร้างเอง
