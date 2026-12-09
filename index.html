@@ -110,6 +110,8 @@
       scroll-behavior: smooth;
       scroll-padding-top: 78px;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      max-width: 100%;
     }
     body {
       margin: 0;
@@ -119,7 +121,9 @@
       color: var(--ink);
       background: var(--paper);
       overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
     img, video { max-width: 100%; display: block; }
     button, input, a { font: inherit; color: inherit; }
@@ -250,7 +254,7 @@
     .btn-outline:hover { background: var(--paper-tint); box-shadow: inset 0 0 0 1.5px var(--ink); }
     .btn-sm { min-height: 40px; padding: 0 16px; font-size: 13.5px; }
 
-    .sec { padding: clamp(56px, 6.8vw, 90px) 0; position: relative; }
+    .sec { padding: clamp(56px, 6.8vw, 90px) 0; position: relative; overflow-x: clip; }
     .sec-tint { background: var(--paper-tint); }
     .sec-head {
       max-width: 680px;
@@ -760,10 +764,13 @@
       gap: 18px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       padding: 4px 2px 12px;
+      cursor: grab;
     }
+    .reels-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
     .reels-track::-webkit-scrollbar { display: none; }
     .reel-card {
       position: relative;
@@ -928,6 +935,7 @@
       position: relative;
       width: 100%;
       overflow-x: auto;
+      overscroll-behavior-x: contain;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       cursor: grab;
@@ -1216,6 +1224,7 @@
     .sets-sec {
       background: var(--paper-tint);
       padding: clamp(32px, 4vw, 56px) 0 clamp(60px, 7vw, 90px);
+      overflow-x: clip;
     }
     .sets-bar {
       display: flex;
@@ -1392,20 +1401,38 @@
     .kit-back-head h4 { font-size: 18px; font-weight: 600; color: var(--ink); }
     .kit-back-head small { display: block; font-size: 12.5px; color: var(--muted); }
     .flip-toggle-btn {
-      width: 34px;
-      height: 34px;
+      width: 42px;
+      height: 42px;
       padding: 0;
       border-radius: 50%;
-      border: 1px solid var(--rule-strong);
+      border: 1px solid var(--rule);
       background: var(--paper-tint);
       color: var(--ink);
       display: grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .flip-toggle-btn:hover { background: var(--ink); color: #FFF; border-color: var(--ink); transform: translateX(1px); }
+    .flip-toggle-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--crayon-sky);
+      transform: scale(1.07);
+      box-shadow: 0 4px 12px rgba(30, 167, 225, 0.18);
+    }
+    .flip-toggle-btn .flip-scr {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .sets-mob-nav, .refills-mob-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
     .kit-list-1to1 {
       list-style: none;
       margin: 0 0 14px;
@@ -1787,6 +1814,7 @@
     .refills-sec {
       background: var(--paper);
       padding: clamp(56px, 6.5vw, 84px) 0;
+      overflow-x: clip;
     }
     .refill-top {
       display: flex;
@@ -1829,6 +1857,9 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
     }
     .rf-card:hover {
@@ -1838,16 +1869,26 @@
     }
     .rf-card.hidden { display: none; }
     .rf-stage {
+      width: 100%;
+      min-width: 0;
       aspect-ratio: 16 / 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: grid;
+      place-items: center;
       position: relative;
       padding: 8px;
       background: #FFFFFF;
+      overflow: hidden;
     }
-    .rf-stage img { max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .rf-stage img {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+    .rf-stage.multi { display: flex; align-items: center; justify-content: center; gap: 8px; }
     .rf-stage.multi img { width: 31%; height: 84%; }
     .rf-pill {
       position: absolute;
@@ -2072,6 +2113,7 @@
       background: url('board-top.jpg') top center / auto 36px repeat-x,
                   url('board-body.jpg') 0 36px / 900px auto repeat;
       text-align: center;
+      overflow-x: clip;
     }
     .why-title {
       color: #FFFFFF;
@@ -2429,7 +2471,7 @@
       min-height: 34px;
     }
     .cart-ft {
-      padding: 16px 20px 22px;
+      padding: 16px 20px calc(22px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--rule);
       background: var(--paper-tint);
       display: flex;
@@ -2482,41 +2524,65 @@
     }
 
     /* =======================================================
-       RESPONSIVE BREAKPOINTS (MOBILE 390PX EXCELLENCE)
+       RESPONSIVE BREAKPOINTS (MOBILE 390PX / iOS SAFARI EXCELLENCE)
+       - Every single grid uses minmax(0, 1fr) so iOS WebKit NEVER expands beyond 100vw!
+       - Set Cards, Refills, Kid Gallery & Reviews become buttery-smooth swipeable carousels!
        ======================================================= */
     @media (max-width: 1040px) {
-      .refill-grid, .proj3d-grid, .grow-grid, .reviews-row { grid-template-columns: 1fr; }
-      .preorder-ticket { grid-template-columns: 1fr; }
+      .refill-grid, .proj3d-grid, .grow-grid, .reviews-row { grid-template-columns: minmax(0, 1fr); }
+      .preorder-ticket { grid-template-columns: minmax(0, 1fr); }
+      .proj3d-card, .grow-card, .rev-card { min-width: 0; max-width: 100%; }
+    }
+    @media (max-width: 960px) {
+      /* Mobile & Half-Screen Swipeable Horizontal Set Carousel Synced 2-Way with Segmented Tabs! */
+      .quick-picks { display: none; }
+      .mob-set-switcher { display: block; }
+      .set-cards-3 {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+        margin: 0 calc(-1 * var(--gut));
+        padding: 4px var(--gut) 14px;
+        cursor: grab;
+      }
+      .set-cards-3.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+      .set-cards-3::-webkit-scrollbar { display: none; }
+      .set-cards-3 .hk-card {
+        display: flex;
+        flex: 0 0 86%;
+        max-width: 390px;
+        scroll-snap-align: center;
+      }
+      .set-cards-3 .hk-card:hover { transform: none; }
+      .sets-mob-nav { display: flex; }
+      .faq-list { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 920px) {
       .safety-reels-sec { padding-top: 38px; }
-      .safety-l-grid { grid-template-columns: 1fr; }
-      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 22px 18px; }
-      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 22px 26px; }
+      .safety-l-grid { grid-template-columns: minmax(0, 1fr); }
+      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 22px 18px; min-width: 0; }
+      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 22px 26px; min-width: 0; }
       .sage-video-box { max-width: 280px; }
-      .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; }
+      .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; min-width: 0; }
+      .reels-brush-bg { left: -8px; width: calc(100% + 16px); }
       .sage-fillet { display: none; }
-      .safety-doodle-puppy { top: -28px; right: 18px; width: 78px; }
+      .safety-doodle-puppy { top: -28px; right: 14px; width: 76px; }
       .safety-red-wave { display: none; }
-      .safety-orange-wave { right: 12px; bottom: -32px; width: 88px; }
-      .safety-doodle-frog { left: auto; right: 4px; top: auto; bottom: -20px; width: 86px; z-index: 6; }
-    }
-    @media (max-width: 960px) {
-      /* Mobile Segmented Set Switcher -> 1 Focused Card in View = Crisp Comparison + Prominent CTA! */
-      .quick-picks { display: none; }
-      .mob-set-switcher { display: block; }
-      .set-cards-3 { grid-template-columns: 1fr; }
-      .set-cards-3 .hk-card { display: none; }
-      .set-cards-3 .hk-card.mob-active { display: flex; }
-      .faq-list { grid-template-columns: 1fr; }
+      .safety-orange-wave { right: 6px; bottom: -30px; width: 82px; }
+      .safety-doodle-frog { left: auto; right: 0; top: auto; bottom: -18px; width: 82px; z-index: 6; }
     }
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .kid-gallery { grid-template-columns: 1fr; }
-      .why-loop { grid-template-columns: 1fr 1fr; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .hero-copy { min-width: 0; }
+      .kid-gallery { grid-template-columns: minmax(0, 1fr); }
+      .why-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .why-loop::before { display: none; }
-      .ft-grid { grid-template-columns: 1fr; }
-      .dlg-wrap { grid-template-columns: 1fr; }
+      .ft-grid { grid-template-columns: minmax(0, 1fr); }
+      .dlg-wrap { grid-template-columns: minmax(0, 1fr); }
       .dlg-left { border-right: 0; border-bottom: 0; padding-bottom: 8px; }
     }
     @media (max-width: 820px) {
@@ -2529,30 +2595,58 @@
       .top-strip { font-size: 12px; padding: 7px 12px; }
 
       .hero { padding-top: 20px; }
-      .hero-copy h1 { font-size: clamp(26px, 7.2vw, 34px); }
+      .hero-copy h1 { font-size: clamp(25px, 7vw, 33px); }
       .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1; min-width: 146px; padding: 0 16px; }
-      .hero-collage-cutout { width: 104%; margin: 0 -2%; }
+      .hero-actions .btn { flex: 1; min-width: 140px; padding: 0 14px; }
+      .hero-collage-cutout { width: 100%; margin: 0; padding: 6px 0; }
       .hero-collage-cutout img { max-width: 100%; }
       .reel-card { flex: 0 0 232px; }
 
-      .tool-float-item { width: 310px; }
-      .tool-canvas { transform: scale(0.91); transform-origin: center center; }
-      .flow-track { gap: 24px; padding: 0 18px; }
+      .tool-float-item { width: 286px; }
+      .tool-canvas { width: 286px; height: 204px; transform: none; }
+      .flow-track { gap: 22px; padding: 0 18px; }
       .build3d-sec { scroll-margin-top: 60px; }
       .build3d-track { height: 320vh; }
       .build3d-sticky { top: 60px; height: calc(100svh - 60px); }
       #bench3d { top: 160px; bottom: -12vh; }
       .b3d-hint { display: none; }
+
+      .kit-row-right img { width: 88px; height: 32px; }
+      .kit-row-name { font-size: 12.5px; }
+
       .preorder-book-card { flex-direction: column-reverse; text-align: center; gap: 16px; margin-top: 34px; padding: 20px 18px 24px; }
       .preorder-book-wrap { margin: -52px auto 8px; }
       .preorder-book-card img { width: 152px; height: 224px; }
+
+      /* Mobile Horizontal Swipeable Refills Carousel (100% Fitted Images + Smooth Swipe!) */
+      .refill-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 14px;
+        margin: 0 calc(-1 * var(--gut));
+        padding: 4px var(--gut) 12px;
+        cursor: grab;
+      }
+      .refill-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+      .refill-grid::-webkit-scrollbar { display: none; }
+      .refill-grid .rf-card { flex: 0 0 84%; max-width: 340px; scroll-snap-align: start; }
+      .refill-grid .rf-card:hover { transform: none; }
+      .refill-grid.is-single .rf-card { flex: 0 0 100%; max-width: 100%; }
+      .refills-mob-nav { display: flex; }
+
       .kid-gallery {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
         gap: 14px;
-        padding-bottom: 6px;
+        margin: 0 calc(-1 * var(--gut));
+        padding: 4px var(--gut) 10px;
         scrollbar-width: none;
         cursor: grab;
         user-select: none;
@@ -2562,6 +2656,21 @@
       .kid-gallery::-webkit-scrollbar { display: none; }
       .kid-tile { flex: 0 0 84%; scroll-snap-align: start; }
       .kid-gallery-nav { display: flex; }
+
+      /* Mobile Horizontal Swipeable Parent Reviews */
+      .reviews-row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        margin: 34px calc(-1 * var(--gut)) 0;
+        padding: 4px var(--gut) 10px;
+        scrollbar-width: none;
+      }
+      .reviews-row::-webkit-scrollbar { display: none; }
+      .reviews-row .rev-card { flex: 0 0 86%; scroll-snap-align: start; }
 
       .why-crayon-patch { width: 136px; height: 136px; }
       .why-crayon-cv { width: 124px; height: 124px; }
@@ -2900,7 +3009,7 @@
         <div>
           <span class="eyebrow">Choose your toolkit</span>
           <h2>เลือกชุดที่ใช่สำหรับนักประดิษฐ์บ้านคุณ</h2>
-          <p>ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น · แตะปุ่มลูกศร “→” มุมการ์ดเพื่อดูรายการอุปกรณ์จริงทุกชิ้น</p>
+          <p>ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น · แตะปุ่มสกรูสีฟ้ามุมการ์ดเพื่อหมุนดูรายการอุปกรณ์จริงทุกชิ้น</p>
         </div>
         <div class="quick-picks" role="group" aria-label="ช่วยเลือกชุด">
           <button type="button" class="quick-chip" data-pick="starter">เริ่มลองเล่น</button>
@@ -2931,6 +3040,16 @@
       </div>
 
       <div class="set-cards-3" id="setCardsGrid"></div>
+
+      <div class="sets-mob-nav" aria-label="เลื่อนดูชุดสินค้า">
+        <button type="button" class="reels-arrow-btn" id="setsPrev" aria-label="ดูชุดก่อนหน้า">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <span style="font-size:12.5px;color:var(--muted);">ปัดซ้าย–ขวาเพื่อเทียบทั้ง 3 ชุด</span>
+        <button type="button" class="reels-arrow-btn" id="setsNext" aria-label="ดูชุดถัดไป">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
 
       <!-- Dedicated Scalloped Pre-Order Guarantee & Free Booklet Ticket -->
       <div class="preorder-wrap">
@@ -2983,6 +3102,16 @@
       </div>
 
       <div class="refill-grid" id="rfGrid"></div>
+
+      <div class="refills-mob-nav" id="rfMobNav" aria-label="เลื่อนดูชิ้นส่วนเสริม">
+        <button type="button" class="reels-arrow-btn" id="rfPrev" aria-label="ดูชิ้นส่วนก่อนหน้า">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <span style="font-size:12.5px;color:var(--muted);">ปัดซ้าย–ขวาดูชิ้นส่วนทั้งหมด</span>
+        <button type="button" class="reels-arrow-btn" id="rfNext" aria-label="ดูชิ้นส่วนถัดไป">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -4178,17 +4307,24 @@
       }
     ];
 
+    /* =======================================================
+       4. V7 SEAMLESS SET CARDS + 3D SPINNING SCREW FLIP + SMOOTH SWIPEABLE CAROUSELS (#SETS)
+       ======================================================= */
+    // Shared 40-frame pre-rendered 3D rolling blue Hakoni screw sprites (used by BOTH Set Card Flip & FAQ!)
+    const screwFrames = (window.HKit && window.THREE) ? HKit.screwSprites(40, 128) : null;
+    const fallbackScrewSVG = `<svg class="scr flip-scr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#1EA7E1"/><path d="M14 20h12M20 14v12" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>`;
+
     const setCardsGrid = document.getElementById('setCardsGrid');
     setCardsGrid.innerHTML = SETS.map(s => `
       <article class="hk-card ${s.isBest ? 'best mob-active' : ''}" id="set-${s.id}" data-card="${s.id}">
         <div class="card-flip-stage">
-          <!-- FRONT FACE (CLEAN TEXT SPECS + CRAYON BOX SLIDE 2 + FLOATING TRANSLUCENT DOTS!) -->
+          <!-- FRONT FACE (CLEAN TEXT SPECS + CRAYON BOX SLIDE 2 + 3D ROLLING BLUE SCREW FLIP BUTTON!) -->
           <div class="card-face card-face-front">
             <div class="card-top">
               <span class="pcs-tag">${s.pcs}</span>
               ${s.isBest ? '<span class="best-stamp">★ ขายดี</span>' : ''}
-              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="ดูรายการอุปกรณ์ในชุด ${s.name}" title="ดูอุปกรณ์ในชุด">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="หมุนสกรูดูรายการอุปกรณ์ในชุด ${s.name}" title="หมุนดูอุปกรณ์ในชุด">
+                ${screwFrames ? `<img class="flip-scr" src="${screwFrames[0]}" alt="">` : fallbackScrewSVG}
               </button>
             </div>
 
@@ -4248,8 +4384,8 @@
                 <h4>อุปกรณ์ในชุด ${s.name}</h4>
                 <small>ทั้งหมด ${s.pcs}</small>
               </div>
-              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="กลับหน้าการ์ดชุด ${s.name}" title="กลับหน้าการ์ด">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="หมุนสกรูกลับหน้าการ์ดชุด ${s.name}" title="กลับหน้าการ์ด">
+                ${screwFrames ? `<img class="flip-scr" src="${screwFrames[screwFrames.length - 1]}" alt="">` : fallbackScrewSVG}
               </button>
             </div>
             <ul class="kit-list-1to1">
@@ -4278,11 +4414,59 @@
       </article>
     `).join('');
 
-    // Carousel + 3D Flip Controller for Each Set Card
+    // Reusable smooth mouse click-and-drag enhancer for all horizontal carousels
+    function enableDragScroll(el) {
+      if (!el) return;
+      let down = false, startX = 0, startScroll = 0, moved = false;
+      el.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth + 4) return;
+        if (e.target.closest('button, a, input')) return;
+        down = true; moved = false; startX = e.clientX; startScroll = el.scrollLeft;
+      });
+      el.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 6) {
+          moved = true; el.classList.add('is-dragging');
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (moved) el.scrollLeft = startScroll - dx;
+      });
+      const end = e => {
+        if (!down) return;
+        down = false; el.classList.remove('is-dragging');
+        if (el.hasPointerCapture && el.hasPointerCapture(e.pointerId)) {
+          try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (moved) setTimeout(() => { moved = false; }, 50);
+      };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    }
+    enableDragScroll(document.getElementById('reelsTrack'));
+    enableDragScroll(setCardsGrid);
+    enableDragScroll(document.getElementById('rfGrid'));
+
+    // Carousel + 3D Flip + Rolling Blue Screw Motion Controller for Each Set Card
     setCardsGrid.querySelectorAll('.hk-card').forEach(card => {
       const car = card.querySelector('[data-carousel]');
       const dots = [...card.querySelectorAll('.stage-dot')];
-      let slide = 0;
+      const flipImgs = [...card.querySelectorAll('.flip-toggle-btn .flip-scr')];
+      let slide = 0, screwK = 0, screwRaf = 0;
+
+      const spinCardScrews = toOpen => {
+        if (!screwFrames || !flipImgs.length) return;
+        const to = toOpen ? screwFrames.length - 1 : 0;
+        cancelAnimationFrame(screwRaf);
+        const from = screwK, t0 = performance.now(), dur = 620;
+        const step = now => {
+          const q = Math.min(1, (now - t0) / dur);
+          screwK = Math.round(from + (to - from) * q);
+          flipImgs.forEach(im => { im.src = screwFrames[screwK]; });
+          if (q < 1) screwRaf = requestAnimationFrame(step);
+        };
+        screwRaf = requestAnimationFrame(step);
+      };
 
       const setSlide = nextIdx => {
         slide = nextIdx ? 1 : 0;
@@ -4304,16 +4488,20 @@
       card.querySelectorAll('[data-flip-card]').forEach(btn => {
         btn.addEventListener('click', e => {
           e.stopPropagation();
-          card.classList.toggle('is-flipped');
+          const flipped = card.classList.toggle('is-flipped');
+          spinCardScrews(flipped);
         });
       });
 
+      // On Desktop (>960px), allow inner swipe on photo; on Mobile (<=960px), keep horizontal swipe for switching Set Cards smoothly & tap/dots for Toy<->Box!
       let startX = 0, swiped = false;
       car.addEventListener('touchstart', e => {
+        if (innerWidth <= 960) return;
         startX = e.touches[0].clientX;
         swiped = false;
       }, { passive: true });
       car.addEventListener('touchend', e => {
+        if (innerWidth <= 960) return;
         const dx = e.changedTouches[0].clientX - startX;
         if (Math.abs(dx) > 36) {
           swiped = true;
@@ -4332,22 +4520,37 @@
       });
     });
 
-    // Desktop Quick-Picks + Mobile Segmented Switcher (Synced!)
+    // Desktop Quick-Picks + Mobile Segmented Switcher <-> Horizontal Swipeable Set Cards (2-Way Synced!)
     const mobSetDiff = document.getElementById('mobSetDiff');
-    function selectKitFocus(pickId, pulseDesktop = true) {
+    const setCardsArr = [...setCardsGrid.querySelectorAll('.hk-card')];
+    let syncSetLock = false;
+
+    function updateSetTabsUI(pickId) {
       document.querySelectorAll('.quick-chip').forEach(x => x.classList.toggle('active', x.dataset.pick === pickId));
       document.querySelectorAll('[data-mob-pick]').forEach(t => {
         const active = t.dataset.mobPick === pickId;
         t.classList.toggle('active', active);
         t.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      document.querySelectorAll('.hk-card').forEach(c => {
-        c.classList.toggle('mob-active', c.dataset.card === pickId);
-        c.classList.remove('pulse-hi');
-      });
+      setCardsArr.forEach(c => c.classList.toggle('mob-active', c.dataset.card === pickId));
       const hitSet = SETS.find(s => s.id === pickId);
       if (hitSet && mobSetDiff) mobSetDiff.innerHTML = hitSet.diffHtml;
-      if (pulseDesktop && innerWidth > 960) {
+    }
+
+    function scrollSetCardIntoCenter(pickId, behavior = 'smooth') {
+      const target = document.getElementById('set-' + pickId);
+      if (!target || setCardsGrid.scrollWidth <= setCardsGrid.clientWidth + 4) return;
+      const left = target.offsetLeft - (setCardsGrid.clientWidth - target.offsetWidth) / 2;
+      syncSetLock = true;
+      setCardsGrid.scrollTo({ left: Math.max(0, left), behavior });
+      setTimeout(() => { syncSetLock = false; }, behavior === 'smooth' ? 420 : 40);
+    }
+
+    function selectKitFocus(pickId, pulseDesktop = true) {
+      updateSetTabsUI(pickId);
+      if (innerWidth <= 960) {
+        scrollSetCardIntoCenter(pickId, 'smooth');
+      } else if (pulseDesktop) {
         const target = document.getElementById('set-' + pickId);
         if (target) {
           target.classList.add('pulse-hi');
@@ -4355,6 +4558,35 @@
         }
       }
     }
+
+    // Center "Builder" initially on Mobile/Half-Screen without jumping the page!
+    if (innerWidth <= 960) requestAnimationFrame(() => scrollSetCardIntoCenter('builder', 'auto'));
+
+    // Sync top segmented tabs automatically as user swipes left/right through Set Cards!
+    let setScrollT = null;
+    setCardsGrid.addEventListener('scroll', () => {
+      if (syncSetLock || innerWidth > 960) return;
+      clearTimeout(setScrollT);
+      setScrollT = setTimeout(() => {
+        const center = setCardsGrid.scrollLeft + setCardsGrid.clientWidth / 2;
+        let bestCard = setCardsArr[0], bestDist = Infinity;
+        setCardsArr.forEach(c => {
+          const d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - center);
+          if (d < bestDist) { bestDist = d; bestCard = c; }
+        });
+        if (bestCard) updateSetTabsUI(bestCard.dataset.card);
+      }, 60);
+    }, { passive: true });
+
+    const setsPrev = document.getElementById('setsPrev');
+    const setsNext = document.getElementById('setsNext');
+    const stepSetBy = dir => {
+      const curIdx = Math.max(0, setCardsArr.findIndex(c => c.classList.contains('mob-active')));
+      const nextIdx = Math.max(0, Math.min(setCardsArr.length - 1, curIdx + dir));
+      selectKitFocus(setCardsArr[nextIdx].dataset.card, false);
+    };
+    if (setsPrev) setsPrev.addEventListener('click', () => stepSetBy(-1));
+    if (setsNext) setsNext.addEventListener('click', () => stepSetBy(1));
 
     document.querySelectorAll('.quick-chip').forEach(ch => {
       ch.addEventListener('click', () => selectKitFocus(ch.dataset.pick, true));
@@ -4409,11 +4641,23 @@
         document.querySelectorAll('#rfFilters .filter-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const c = btn.dataset.cat;
+        let visCount = 0;
         document.querySelectorAll('#rfGrid .rf-card').forEach(card => {
-          card.classList.toggle('hidden', c !== 'all' && card.dataset.cat !== c);
+          const hide = c !== 'all' && card.dataset.cat !== c;
+          card.classList.toggle('hidden', hide);
+          if (!hide) visCount++;
         });
+        rfGrid.classList.toggle('is-single', visCount <= 1);
+        rfGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        const rfNav = document.getElementById('rfMobNav');
+        if (rfNav) rfNav.style.visibility = visCount <= 1 ? 'hidden' : 'visible';
       });
     });
+    const rfPrev = document.getElementById('rfPrev');
+    const rfNext = document.getElementById('rfNext');
+    const rfStep = () => Math.max(250, Math.round(rfGrid.clientWidth * 0.84));
+    if (rfPrev) rfPrev.addEventListener('click', () => rfGrid.scrollBy({ left: -rfStep(), behavior: 'smooth' }));
+    if (rfNext) rfNext.addEventListener('click', () => rfGrid.scrollBy({ left: rfStep(), behavior: 'smooth' }));
 
     /* =======================================================
        6. LIVE 3D PROJECT SPINNERS + 3D ROLLING BLUE SCREW FAQ
@@ -4437,8 +4681,6 @@
     const faqList = document.getElementById('faqList');
     faqList.innerHTML = FAQS.map(([q, a]) => `<details><summary><span>${q}</span></summary><div class="faq-ans">${a}</div></details>`).join('');
 
-    const screwFrames = (window.HKit && window.THREE) ? HKit.screwSprites(40, 128) : null;
-    const fallbackScrewSVG = `<svg class="scr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#1EA7E1"/><path d="M14 20h12M20 14v12" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>`;
     faqList.querySelectorAll('details').forEach(d => {
       const sm = d.querySelector('summary');
       if (!screwFrames) { sm.insertAdjacentHTML('beforeend', fallbackScrewSVG); return; }
