@@ -521,7 +521,7 @@
        ======================================================= */
     .safety-reels-sec {
       padding: 46px 0 clamp(54px, 6vw, 76px);
-      overflow: hidden;
+      overflow-x: clip;
     }
     .safety-l-grid {
       position: relative;
@@ -552,7 +552,7 @@
       align-items: center;
       justify-content: center;
     }
-    /* Exact Uploaded Crayon Characters & Connecting Waves Bridging Safety -> Reels (1:1 Layout Match!) */
+    /* Exact Uploaded Crayon Characters & Connecting Waves Bridging Safety -> Reels (1:1 Spatial Match!) */
     .safety-doodle-puppy {
       position: absolute;
       top: -34px;
@@ -564,27 +564,27 @@
     }
     .safety-red-wave {
       position: absolute;
-      left: 26px;
-      bottom: -56px;
-      width: 144px;
+      left: 34px;
+      bottom: -52px;
+      width: 136px;
       height: auto;
       z-index: 6;
       pointer-events: none;
     }
     .safety-orange-wave {
       position: absolute;
-      right: -18px;
-      bottom: -52px;
-      width: 124px;
+      right: 2px;
+      bottom: -36px;
+      width: 92px;
       height: auto;
       z-index: 6;
       pointer-events: none;
     }
     .safety-doodle-frog {
       position: absolute;
-      left: -22px;
-      top: 66px;
-      width: 126px;
+      left: -30px;
+      bottom: 8px;
+      width: 128px;
       height: auto;
       z-index: 4;
       pointer-events: none;
@@ -692,12 +692,12 @@
       cursor: pointer;
     }
 
-    /* Bottom-Left White Cutout Notch Nestled Under Green Safety Arm (1:1 Exact Layout with Uploaded Frog & Brush!) */
+    /* Bottom-Left White Cutout Notch Nestled Under Green Safety Arm (Heading Shifted Right, Frog Lowered Left!) */
     .reels-notch {
       grid-column: 1;
       grid-row: 2;
       position: relative;
-      padding: 50px 36px 20px 124px;
+      padding: 64px 36px 22px 168px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -727,7 +727,8 @@
       object-fit: fill;
       z-index: 0;
       pointer-events: none;
-      filter: brightness(0.95) contrast(1.15);
+      mix-blend-mode: multiply;
+      filter: brightness(0.96) contrast(1.12);
     }
     .reels-notch h2 {
       position: relative;
@@ -1595,12 +1596,11 @@
       }
     }
 
-    /* Floating Translucent Pagination Dots Over Bottom of Image (Matches 3D Controls — ZERO Opaque Bar!) */
+    /* Floating Translucent Pagination Dots at Bottom-Left Corner of Image (Clear of Product Center!) */
     .stage-dots {
       position: absolute;
-      left: 50%;
+      left: 14px;
       bottom: 10px;
-      transform: translateX(-50%);
       z-index: 4;
       display: inline-flex;
       align-items: center;
@@ -1608,7 +1608,7 @@
       gap: 4px;
       padding: 2px 10px;
       border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, 0.64);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 3px 12px rgba(28, 27, 26, 0.08);
@@ -1717,10 +1717,10 @@
       outline: 5px dotted var(--paper);
       outline-offset: -2px;
       box-shadow: var(--sh-stamp);
-      padding: clamp(20px, 3vw, 28px);
+      padding: clamp(24px, 3.2vw, 34px) clamp(20px, 3vw, 28px);
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 24px;
+      grid-template-columns: 0.96fr 1.08fr;
+      gap: 26px;
       align-items: center;
     }
     .preorder-badge-row {
@@ -1740,21 +1740,25 @@
       color: var(--crayon-leaf);
     }
     .preorder-book-card {
+      position: relative;
       background: var(--paper-tint);
       border: 1px solid var(--rule);
       border-radius: var(--r-md);
-      padding: 16px 20px;
+      padding: 22px 24px 22px 18px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
+      overflow: visible;
+      margin-top: 20px;
     }
     .preorder-book-card img {
-      width: 172px;
-      height: 188px;
+      width: 224px;
+      height: 252px;
+      margin: -54px 0 -18px -4px;
       object-fit: contain;
       flex-shrink: 0;
-      mix-blend-mode: multiply;
-      transform: rotate(-2deg);
+      filter: drop-shadow(0 14px 22px rgba(28, 27, 26, 0.14));
+      transform: rotate(-1.5deg);
     }
 
     /* =======================================================
@@ -1920,6 +1924,12 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+    }
+    .kid-gallery-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
     }
     .kid-tile {
       border-radius: var(--r-lg);
@@ -2464,12 +2474,12 @@
       .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 22px 18px; }
       .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 22px 26px; }
       .sage-video-box { max-width: 280px; }
-      .reels-notch { grid-column: 1; grid-row: 3; padding: 44px 0 6px 0; }
+      .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; }
       .sage-fillet { display: none; }
       .safety-doodle-puppy { top: -28px; right: 18px; width: 78px; }
       .safety-red-wave { display: none; }
-      .safety-orange-wave { right: 8px; bottom: -34px; width: 88px; }
-      .safety-doodle-frog { left: auto; right: 2px; top: 20px; width: 76px; }
+      .safety-orange-wave { right: 12px; bottom: -32px; width: 88px; }
+      .safety-doodle-frog { left: auto; right: 4px; top: auto; bottom: -20px; width: 86px; z-index: 6; }
     }
     @media (max-width: 960px) {
       /* Mobile Segmented Set Switcher -> 1 Focused Card in View = Crisp Comparison + Prominent CTA! */
@@ -2514,8 +2524,8 @@
       .build3d-sticky { top: 60px; height: calc(100svh - 60px); }
       #bench3d { top: 160px; bottom: -12vh; }
       .b3d-hint { display: none; }
-      .preorder-book-card { flex-direction: column; text-align: center; gap: 12px; }
-      .preorder-book-card img { width: 152px; height: 166px; }
+      .preorder-book-card { flex-direction: column; text-align: center; gap: 12px; margin-top: 28px; padding: 20px 18px; }
+      .preorder-book-card img { width: 196px; height: 220px; margin: -48px auto 0; }
       .kid-gallery {
         display: flex;
         overflow-x: auto;
@@ -2523,9 +2533,14 @@
         gap: 14px;
         padding-bottom: 6px;
         scrollbar-width: none;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
       }
+      .kid-gallery.is-dragging { cursor: grabbing; scroll-snap-type: none; }
       .kid-gallery::-webkit-scrollbar { display: none; }
       .kid-tile { flex: 0 0 84%; scroll-snap-align: start; }
+      .kid-gallery-nav { display: flex; }
 
       .why-crayon-patch { width: 136px; height: 136px; }
       .why-crayon-cv { width: 124px; height: 124px; }
@@ -2915,7 +2930,7 @@
           </div>
 
           <div class="preorder-book-card">
-            <img src="assets/book-cover-3d.jpg" alt="คู่มือโปรเจกต์ Hakoni แบบ 3 มิติ">
+            <img src="assets/book-cover-3d.png" alt="คู่มือโปรเจกต์ Hakoni แบบ 3 มิติ">
             <div>
               <span style="display:inline-block;font-family:var(--display);font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--vermilion-soft);color:var(--vermilion);margin-bottom:6px;">แถมฟรีในชุด Builder &amp; Racer</span>
               <h4 style="font-size:16px;margin-bottom:3px;">คู่มือโปรเจกต์ Hakoni</h4>
@@ -2984,7 +2999,7 @@
         </div>
       </div>
 
-      <div class="kid-gallery">
+      <div class="kid-gallery" id="kidGallery">
         <article class="kid-tile">
           <div class="kid-tile-photo">
             <img src="assets/kid-castle.png" alt="ปราสาทกล่องกระดาษหลังใหญ่พร้อมสะพานชักและประตูบานพับ">
@@ -3044,6 +3059,15 @@
             <span>กล่องพัสดุทุกใบกลายเป็นสมุดวาดรูป 3 มิติของลูก</span>
           </div>
         </article>
+      </div>
+
+      <div class="kid-gallery-nav" aria-label="เลื่อนดูผลงานเด็กๆ">
+        <button type="button" class="reels-arrow-btn" id="kidPrev" aria-label="ดูผลงานก่อนหน้า">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" class="reels-arrow-btn" id="kidNext" aria-label="ดูผลงานถัดไป">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
       </div>
 
       <!-- Parent Social Proof Reviews -->
@@ -3608,6 +3632,48 @@
       const nextBtn = document.getElementById('reelsNext');
       if (prevBtn) prevBtn.addEventListener('click', () => track.scrollBy({ left: -280, behavior: 'smooth' }));
       if (nextBtn) nextBtn.addEventListener('click', () => track.scrollBy({ left: 280, behavior: 'smooth' }));
+
+      // Half-screen & Mobile Kid Gallery: Arrow buttons + Mouse Click-and-Drag + Peeking-Card Click!
+      const kidGal = document.getElementById('kidGallery');
+      const kidPrev = document.getElementById('kidPrev');
+      const kidNext = document.getElementById('kidNext');
+      if (kidGal) {
+        const stepW = () => Math.max(260, Math.round(kidGal.clientWidth * 0.86));
+        if (kidPrev) kidPrev.addEventListener('click', () => kidGal.scrollBy({ left: -stepW(), behavior: 'smooth' }));
+        if (kidNext) kidNext.addEventListener('click', () => kidGal.scrollBy({ left: stepW(), behavior: 'smooth' }));
+        let kdDown = false, kdStartX = 0, kdStartScroll = 0, kdMoved = false;
+        kidGal.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || kidGal.scrollWidth <= kidGal.clientWidth + 4) return;
+          kdDown = true; kdMoved = false; kdStartX = e.clientX; kdStartScroll = kidGal.scrollLeft;
+        });
+        kidGal.addEventListener('pointermove', e => {
+          if (!kdDown) return;
+          const dx = e.clientX - kdStartX;
+          if (!kdMoved && Math.abs(dx) > 5) {
+            kdMoved = true; kidGal.classList.add('is-dragging');
+            try { kidGal.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          if (kdMoved) kidGal.scrollLeft = kdStartScroll - dx;
+        });
+        const kdEnd = e => {
+          if (!kdDown) return;
+          kdDown = false; kidGal.classList.remove('is-dragging');
+          if (kidGal.hasPointerCapture && kidGal.hasPointerCapture(e.pointerId)) {
+            try { kidGal.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        };
+        kidGal.addEventListener('pointerup', kdEnd);
+        kidGal.addEventListener('pointercancel', kdEnd);
+        kidGal.querySelectorAll('.kid-tile').forEach(tile => {
+          tile.addEventListener('click', () => {
+            if (kdMoved || kidGal.scrollWidth <= kidGal.clientWidth + 4) return;
+            const gr = kidGal.getBoundingClientRect(), tr = tile.getBoundingClientRect();
+            if (tr.right > gr.right - 8 || tr.left < gr.left + 8) {
+              tile.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            }
+          });
+        });
+      }
     })();
 
     /* =======================================================
