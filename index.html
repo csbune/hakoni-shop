@@ -1329,9 +1329,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .mob-set-diff span { display: inline; }
+    .sets-screw-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: -8px 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .sets-screw-hint .screw-hint-ic {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
     .mob-set-diff strong { color: var(--vermilion); font-weight: 600; }
 
     .set-cards-3 {
@@ -1897,28 +1912,27 @@
       width: 100%;
       min-width: 0;
       aspect-ratio: 16 / 10;
-      display: grid;
-      place-items: center;
       position: relative;
-      padding: 8px;
       background: #FFFFFF;
       overflow: hidden;
     }
     .rf-stage img {
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      max-width: 100%;
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
       object-fit: contain;
+      object-position: center center;
       mix-blend-mode: multiply;
       display: block;
     }
-    .rf-stage.multi { display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .rf-stage.multi img { width: 31%; height: 84%; }
+    .rf-stage.multi { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
+    .rf-stage.multi img { position: static; inset: auto; width: 31%; height: 84%; }
     .rf-pill {
       position: absolute;
       top: 4px;
       right: 4px;
+      z-index: 2;
       padding: 3px 10px;
       border-radius: var(--r-pill);
       background: var(--paper-tint);
@@ -2570,7 +2584,13 @@
     @media (max-width: 960px) {
       /* Mobile & Half-Screen Swipeable Horizontal Set Carousel Synced 2-Way with Segmented Tabs! */
       .quick-picks { display: none; }
-      .mob-set-switcher { display: block; }
+      .mob-set-switcher { display: block; margin-bottom: 6px; }
+      .sets-screw-hint {
+        display: flex;
+        justify-content: center;
+        margin: 0 0 14px;
+        font-size: 13px;
+      }
       .set-cards-3 {
         display: flex;
         overflow-x: auto;
@@ -2595,6 +2615,29 @@
       .set-cards-3 .card-carousel { touch-action: pan-x pan-y; }
       .set-cards-3 .hk-card:hover { transform: none; }
       .sets-mob-nav { display: flex; }
+      /* Mobile & Half-Screen Horizontal Swipeable 3D Projects Carousel (No Arrows!) */
+      .proj3d-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+        gap: 14px;
+        margin: 0 calc(-1 * var(--gut)) 42px;
+        padding: 4px var(--gut) 12px;
+        scroll-padding-left: var(--gut);
+        scrollbar-width: none;
+        cursor: grab;
+      }
+      .proj3d-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+      .proj3d-grid::-webkit-scrollbar { display: none; }
+      .proj3d-grid .proj3d-card {
+        flex: 0 0 84%;
+        max-width: 340px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+      .proj3d-grid .proj3d-card:hover { transform: none; }
       .faq-list { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 920px) {
@@ -2708,7 +2751,7 @@
       .kid-gallery.is-dragging { cursor: grabbing; scroll-snap-type: none; }
       .kid-gallery::-webkit-scrollbar { display: none; }
       .kid-tile { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
-      .kid-gallery-nav { display: flex; }
+      .kid-gallery-nav { display: none; }
 
       /* Mobile Horizontal Swipeable Parent Reviews */
       .reviews-row {
@@ -3063,7 +3106,7 @@
         <div>
           <span class="eyebrow">Choose your toolkit</span>
           <h2>เลือกชุดที่ใช่สำหรับนักประดิษฐ์บ้านคุณ</h2>
-          <p>ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น · แตะปุ่มสกรูสีฟ้ามุมการ์ดเพื่อหมุนดูรายการอุปกรณ์จริงทุกชิ้น</p>
+          <p>ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น</p>
         </div>
         <div class="quick-picks" role="group" aria-label="ช่วยเลือกชุด">
           <button type="button" class="quick-chip" data-pick="starter">เริ่มลองเล่น</button>
@@ -3080,7 +3123,7 @@
             <span class="mst-price">฿890</span>
           </button>
           <button type="button" class="mob-set-tab active" data-mob-pick="builder" role="tab" aria-selected="true">
-            <span class="mst-name">Builder <span class="mst-badge">ขายดี</span></span>
+            <span class="mst-name">Builder</span>
             <span class="mst-price">฿1,290</span>
           </button>
           <button type="button" class="mob-set-tab" data-mob-pick="racer" role="tab" aria-selected="false">
@@ -3089,8 +3132,13 @@
           </button>
         </div>
         <div class="mob-set-diff" id="mobSetDiff">
-          <span>ชุด <strong>Builder</strong> เพิ่มบานพับ ×5 + แถมฟรีคู่มือโปรเจกต์</span>
+          <span>ชุด Starter ครบเซ็ต + เพิ่มบานพับ 5</span>
         </div>
+      </div>
+
+      <div class="sets-screw-hint">
+        <img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true">
+        <span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span>
       </div>
 
       <div class="set-cards-3" id="setCardsGrid"></div>
@@ -3846,8 +3894,9 @@
         else if (reelsInView) playCardAt(activeIdx, false);
       });
 
-      // Auto-play the newly focused video when user swipes horizontally!
+      // Auto-play the newly focused video when user swipes horizontally on Mobile (on Desktop user clicks any card directly)!
       track.addEventListener('scroll', () => {
+        if (innerWidth > 820) return;
         clearTimeout(reelScrollTimer);
         reelScrollTimer = setTimeout(() => {
           const next = detectActiveIndex();
@@ -3865,12 +3914,22 @@
 
         const togglePlay = () => {
           if (!vid) return;
-          // If user tapped a partially peeking off-screen card, snap it cleanly flush (NEVER shift left -20px!)
           const trackRect = track.getBoundingClientRect();
           const cardRect = card.getBoundingClientRect();
-          const isClipped = cardRect.right > trackRect.right - 6 || cardRect.left < trackRect.left - 4;
-          if (isClipped && innerWidth <= 820) {
-            snapToCard(idx);
+          const padLeft = getPadLeft();
+          const padRight = parseFloat(getComputedStyle(track).paddingRight) || 0;
+          const clippedLeft = cardRect.left < trackRect.left + 4;
+          const clippedRight = cardRect.right > trackRect.right - 4;
+          if (clippedLeft || clippedRight) {
+            if (innerWidth <= 820) {
+              snapToCard(idx);
+            } else {
+              // Desktop: smoothly bring clicked first/last clipped card 100% into full view!
+              const targetLeft = clippedLeft
+                ? Math.max(0, card.offsetLeft - padLeft)
+                : Math.max(0, card.offsetLeft + card.offsetWidth - track.clientWidth + padRight);
+              track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+            }
             userPausedIdx = -1;
             playCardAt(idx, true);
             return;
@@ -3904,8 +3963,17 @@
 
       const prevBtn = document.getElementById('reelsPrev');
       const nextBtn = document.getElementById('reelsNext');
-      if (prevBtn) prevBtn.addEventListener('click', () => snapToCard(activeIdx - 1));
-      if (nextBtn) nextBtn.addEventListener('click', () => snapToCard(activeIdx + 1));
+      const scrollReelsStrip = dir => {
+        if (innerWidth <= 820) {
+          snapToCard(activeIdx + dir);
+        } else {
+          // Desktop: scroll the whole horizontal reel strip smoothly left/right!
+          const step = Math.max(360, Math.round(track.clientWidth * 0.78));
+          track.scrollBy({ left: dir * step, behavior: 'smooth' });
+        }
+      };
+      if (prevBtn) prevBtn.addEventListener('click', () => scrollReelsStrip(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => scrollReelsStrip(1));
 
       // Half-screen & Mobile Kid Gallery: Arrow buttons + Mouse Click-and-Drag + Peeking-Card Click!
       const kidGal = document.getElementById('kidGallery');
@@ -4430,7 +4498,7 @@
       {
         id:'starter', code:'S1', name:'Starter', role:'หุ่นยนต์ ของเล่นชิ้นแรก', price:890,
         pcs:'168 ชิ้น', isBest:false,
-        diffHtml:'ชุด <strong>Starter</strong> ครบเครื่องมือหลัก 4 ชิ้น + สกรู 140 + ตัวยึดมุม 24',
+        diffHtml:'ชุดเครื่องมือหลัก 4 ชิ้น + สกรู 140 + ตัวยึดมุม 24',
         toy:'assets/toy-robot.jpg', box:'assets/box-starter-crayon.jpg',
         rows:[
           ['เครื่องมือหลัก', 'ครบ 4 ชิ้น', false, false, true],
@@ -4456,7 +4524,7 @@
       {
         id:'builder', code:'S2', name:'Builder', role:'บ้านที่ประตูเปิดปิดได้', price:1290,
         pcs:'173 ชิ้น', isBest:true,
-        diffHtml:'ชุด <strong>Builder</strong> เพิ่มบานพับ ×5 + แถมฟรีคู่มือโปรเจกต์',
+        diffHtml:'ชุด Starter ครบเซ็ต + เพิ่มบานพับ 5',
         toy:'assets/toy-house.jpg', box:'assets/box-builder-crayon.jpg',
         rows:[
           ['เครื่องมือหลัก', 'ครบ 4 ชิ้น', false, false, true],
@@ -4482,14 +4550,14 @@
       {
         id:'racer', code:'S3', name:'Racer', role:'รถแข่งที่วิ่งได้จริง', price:1790,
         pcs:'235 ชิ้น', isBest:false,
-        diffHtml:'ชุด <strong>Racer</strong> จัดเต็มสกรู ×190 + บานพับ ×5 + ล้อยาง 4 ล้อ + คู่มือฟรี',
+        diffHtml:'ชุด Builder ครบเซ็ต + เพิ่มล้อยาง 4 + สกรูจัดเต็ม 190',
         toy:'assets/toy-car.jpg', box:'assets/box-racer-crayon.jpg',
         rows:[
           ['เครื่องมือหลัก', 'ครบ 4 ชิ้น', false, false, true],
           ['สกรูยาว + สั้น', '×190', false, true, false],
           ['ตัวยึดมุม 90°', '×24', false, false, false],
           ['บานพับเปิดปิด', '×5', false, false, false],
-          ['ชุดล้อยาง 4 ล้อ', '×4 ชุด', false, true, true],
+          ['ชุดล้อยาง 4 ล้อ', '×4', false, true, false],
           ['คู่มือโปรเจกต์', 'แถมฟรี', false, true, true]
         ],
         parts:[
@@ -4513,6 +4581,8 @@
     // Shared 40-frame pre-rendered 3D rolling blue Hakoni screw sprites (used by BOTH Set Card Flip & FAQ!)
     const screwFrames = (window.HKit && window.THREE) ? HKit.screwSprites(40, 128) : null;
     const fallbackScrewSVG = `<svg class="scr flip-scr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#1EA7E1"/><path d="M14 20h12M20 14v12" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>`;
+    const screwHintIcon = document.getElementById('screwHintIcon');
+    if (screwHintIcon && screwFrames) screwHintIcon.src = screwFrames[0];
 
     const setCardsGrid = document.getElementById('setCardsGrid');
     setCardsGrid.innerHTML = SETS.map(s => `
@@ -4617,7 +4687,7 @@
       let down = false, startX = 0, startScroll = 0, moved = false;
       el.addEventListener('pointerdown', e => {
         if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth + 4) return;
-        if (e.target.closest('button, a, input')) return;
+        if (e.target.closest('button, a, input, .proj3d-view')) return;
         down = true; moved = false; startX = e.clientX; startScroll = el.scrollLeft;
       });
       el.addEventListener('pointermove', e => {
@@ -4643,6 +4713,7 @@
     enableDragScroll(document.getElementById('reelsTrack'));
     enableDragScroll(setCardsGrid);
     enableDragScroll(document.getElementById('rfGrid'));
+    enableDragScroll(document.querySelector('.proj3d-grid'));
 
     // Carousel + 3D Flip + Rolling Blue Screw Motion Controller for Each Set Card
     setCardsGrid.querySelectorAll('.hk-card').forEach(card => {
