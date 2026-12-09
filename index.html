@@ -579,7 +579,7 @@
     .safety-red-wave {
       position: absolute;
       left: 34px;
-      bottom: -52px;
+      top: -40px;
       width: 136px;
       height: auto;
       z-index: 6;
@@ -770,6 +770,7 @@
       gap: 14px;
     }
     .reels-track {
+      position: relative;
       display: flex;
       gap: 18px;
       overflow-x: auto;
@@ -846,44 +847,34 @@
       color: var(--sage-ink);
       font-weight: 600;
     }
-    .reel-sound-btn {
+    .reel-sound-btn,
+    .reel-play-corner {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 16px;
+      right: 16px;
       z-index: 5;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 0;
-      background: rgba(20, 18, 16, 0.52);
-      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(20, 18, 16, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #FFFFFF;
       font-size: 14px;
-      display: none;
       place-items: center;
-      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.16s ease;
     }
+    .reel-sound-btn { display: none; cursor: pointer; }
+    .reel-sound-btn:hover { background: rgba(20, 18, 16, 0.62); }
     .reel-card.is-playing .reel-sound-btn { display: grid; }
-    .reel-play-center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink);
+    .reel-play-corner {
       display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .reel-card:hover .reel-play-center { transform: translate(-50%, -50%) scale(1.07); }
-    .reel-card.is-playing .reel-play-center { opacity: 0; transform: translate(-50%, -50%) scale(0.84); }
+    .reel-play-corner svg { margin-left: 2px; }
+    .reel-card:hover .reel-play-corner { transform: scale(1.06); background: rgba(20, 18, 16, 0.54); }
+    .reel-card.is-playing .reel-play-corner { display: none; }
     .reel-scrim-bot strong {
       display: block;
       font-family: var(--display);
@@ -1090,7 +1081,7 @@
       position: sticky;
       top: 66px;
       height: calc(100vh - 66px);
-      height: calc(100svh - 66px);
+      height: calc(100dvh - 66px);
       overflow: hidden;
     }
     .build3d-cap {
@@ -1257,15 +1248,16 @@
       align-items: baseline;
       gap: 4px;
       white-space: nowrap;
+      margin-left: 8px;
     }
-    /* 3D Screw sprite has ~16% transparent margin below its cardboard disc -> pull bottom -5px so cardboard base sits flush on text baseline! */
+    /* Unscrewed 3D Screw sprite: cardboard disc sits centered nicely on the text baseline with tilted screw rising above */
     .sets-screw-inline .screw-hint-ic {
-      width: 34px;
-      height: 34px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       display: inline-block;
       vertical-align: bottom;
-      margin: -10px 1px -8px 0;
+      margin: -14px 4px -9px 0;
       flex-shrink: 0;
     }
 
@@ -2592,8 +2584,9 @@
     @media (max-width: 960px) {
       /* Mobile & Half-Screen Swipeable Horizontal Set Carousel Synced 2-Way with Segmented Tabs! */
       .mob-set-switcher { display: block; margin-bottom: 6px; }
-      .sets-bar p.sets-sub-inline { font-size: 14.5px; }
-      .sets-screw-inline .screw-hint-ic { width: 32px; height: 32px; margin: -8px 1px -7px 0; }
+      .sets-bar p.sets-sub-inline { font-size: 14.5px; line-height: 1.65; }
+      .sets-screw-inline { margin: 8px 0 0; gap: 3px; }
+      .sets-screw-inline .screw-hint-ic { width: 38px; height: 38px; margin: -12px 2px -10px -2px; }
       .set-cards-3 {
         display: flex;
         overflow-x: auto;
@@ -2649,13 +2642,14 @@
       .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 24px 16px; min-width: 0; }
       .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 24px 24px; min-width: 0; }
       .sage-video-box { max-width: 100%; width: 100%; aspect-ratio: 9 / 13.6; border-radius: 20px; }
-      .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; min-width: 0; }
+      .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 38px 0; gap: 10px; min-width: 0; }
+      .reels-stage { margin-top: 8px; }
       .reels-brush-bg { left: -8px; width: calc(100% + 16px); }
       .sage-fillet { display: none; }
       .safety-doodle-puppy { top: -28px; right: 14px; width: 76px; }
-      .safety-red-wave { display: none; }
-      .safety-orange-wave { right: 6px; bottom: -30px; width: 82px; }
-      .safety-doodle-frog { left: auto; right: 0; top: auto; bottom: -18px; width: 82px; z-index: 6; }
+      .safety-orange-wave { display: none; }
+      .safety-red-wave { display: block; left: -34px; top: -24px; bottom: auto; right: auto; width: 98px; transform: rotate(-6deg); z-index: 6; }
+      .safety-doodle-frog { left: auto; right: 12px; top: auto; bottom: -4px; width: 78px; z-index: 6; }
     }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -2704,8 +2698,9 @@
       .flow-track { gap: 22px; padding: 0 18px; }
       .build3d-sec { scroll-margin-top: 60px; }
       .build3d-track { height: 260svh; }
-      .build3d-sticky { top: 60px; height: calc(100svh - 60px); }
-      #bench3d { top: 156px; bottom: -10svh; }
+      .build3d-sticky { top: 60px; height: calc(100vh - 60px); height: calc(100dvh - 60px); }
+      #bench3d { top: 156px; bottom: 0; }
+      .build3d-bar { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
       .b3d-hint { display: none; }
 
       .kit-row-right img { width: 88px; height: 32px; }
@@ -2899,7 +2894,6 @@
             <h2>ออกแบบอย่างใส่ใจ อุปกรณ์ขอบมน ไม่บาดมือ</h2>
             <p>ใบเลื่อยฟันถี่สำหรับตัดกระดาษลูกฟูกโดยเฉพาะ ทดสอบถูกับผิวมือได้โดยไม่บาดผิว ลูกกลิ้งกดรอยพับไร้ใบมีด ไขควงและสกรูพลาสติก ABS หนาแข็งแรง ขอบมนทุกชิ้น ออกแบบให้เด็กจับถนัดและนำกลับมาใช้ซ้ำได้อย่างมั่นใจ</p>
           </div>
-          <img src="assets/doodle-red-wave.png" class="safety-red-wave" alt="" aria-hidden="true">
         </div>
 
         <div class="sage-pillar">
@@ -2918,6 +2912,7 @@
           <svg class="sage-fillet" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M 0 0 L 32 0 L 32 32 A 32 32 0 0 0 0 0 Z" fill="#D5E4C5"/>
           </svg>
+          <img src="assets/doodle-red-wave.png" class="safety-red-wave" alt="" aria-hidden="true">
           <img src="assets/doodle-frog.png" class="safety-doodle-frog" alt="" aria-hidden="true">
           <div class="reels-notch-title-wrap">
             <img src="assets/doodle-brush.png" class="reels-brush-bg" alt="" aria-hidden="true">
@@ -2931,10 +2926,10 @@
         <div class="reels-track" id="reelsTrack">
           <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างปีกอวกาศสวมวิ่งได้">
             <span class="reel-tag">ผลงานจริง · ปีกอวกาศ</span>
+            <span class="reel-play-corner" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
             <video src="assets/reels/Db6YoF9iJt1.mp4" poster="assets/reels/hero-wings-boy.jpg" muted loop playsinline preload="metadata"></video>
             <div class="reel-scrim-top" aria-hidden="true"></div>
-            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <div class="reel-scrim-bot">
               <strong>ปีกอวกาศจากกล่องพัสดุ</strong>
               <span>ขันสกรูประกอบเอง ทาสี แล้วสวมวิ่งในสวนได้จริง</span>
@@ -2943,10 +2938,10 @@
 
           <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ 10 ไอเดียสร้างจากกล่องกระดาษ">
             <span class="reel-tag">ผลงานจริง · 10 ไอเดีย</span>
+            <span class="reel-play-corner" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
             <video src="assets/reels/DbOu0AeBjt-.mp4" poster="assets/reels/hero-big-rocket.jpg" muted loop playsinline preload="metadata"></video>
             <div class="reel-scrim-top" aria-hidden="true"></div>
-            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <div class="reel-scrim-bot">
               <strong>จรวดยักษ์ ยาน UFO และอีกเพียบ</strong>
               <span>เปลี่ยนกล่องเหลือใช้เป็นของเล่นที่ลูกภาคภูมิใจ</span>
@@ -2955,10 +2950,10 @@
 
           <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างเกมหยอดเหรียญจากกล่องกระดาษ">
             <span class="reel-tag">ผลงานจริง · สร้างเป็นเกมเล่นได้</span>
+            <span class="reel-play-corner" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
             <video src="assets/reels/Dgg9KLyqt-j.mp4" poster="assets/reels/poster-game.jpg" muted loop playsinline preload="metadata"></video>
             <div class="reel-scrim-top" aria-hidden="true"></div>
-            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <div class="reel-scrim-bot">
               <strong>บอร์ดเกมหยอดเหรียญจากกล่อง</strong>
               <span>ใช้สกรูทำหมุดเด้ง สร้างเกมเล่นแข่งกันได้ทั้งครอบครัว</span>
@@ -2967,10 +2962,10 @@
 
           <article class="reel-card" data-reel-card tabindex="0" role="button" aria-label="เล่นวิดีโอ สร้างบ้านกล่องยักษ์ในสวน">
             <span class="reel-tag">ผลงานจริง · บ้านในสวน</span>
+            <span class="reel-play-corner" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <button type="button" class="reel-sound-btn" data-reel-mute aria-label="เปิดหรือปิดเสียง">🔇</button>
             <video src="assets/reels/Da7v9SAx0Uo.mp4" poster="assets/reels/poster-house.jpg" muted loop playsinline preload="metadata"></video>
             <div class="reel-scrim-top" aria-hidden="true"></div>
-            <span class="reel-play-center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <div class="reel-scrim-bot">
               <strong>บ้านกล่องหลังใหญ่ทำด้วยกัน</strong>
               <span>ประกอบผนัง ประตู และวาดลวดลายสีเทียนทั้งครอบครัว</span>
@@ -3109,7 +3104,7 @@
         <div>
           <span class="eyebrow">Choose your toolkit</span>
           <h2>เลือกชุดที่ใช่สำหรับนักประดิษฐ์บ้านคุณ</h2>
-          <p class="sets-sub-inline">ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น · <span class="sets-screw-inline"><img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true"><span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span></span></p>
+          <p class="sets-sub-inline">ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น <span class="sets-screw-inline"><img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true"><span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span></span></p>
         </div>
       </div>
 
@@ -3918,10 +3913,10 @@
             if (innerWidth <= 820) {
               snapToCard(idx);
             } else {
-              // Desktop: smoothly bring clicked first/last clipped card 100% into full view!
+              // Desktop: compute exact scroll delta from bounding rects (immune to offsetParent!) so Card 1 & Card 4 BOTH scroll into full view cleanly!
               const targetLeft = clippedLeft
-                ? Math.max(0, card.offsetLeft - padLeft)
-                : Math.max(0, card.offsetLeft + card.offsetWidth - track.clientWidth + padRight);
+                ? Math.max(0, track.scrollLeft + (cardRect.left - trackRect.left) - padLeft)
+                : Math.max(0, track.scrollLeft + (cardRect.right - trackRect.right) + padRight);
               track.scrollTo({ left: targetLeft, behavior: 'smooth' });
             }
             userPausedIdx = -1;
@@ -4286,7 +4281,8 @@
       root.style.scrollBehavior = prev;
     }
 
-    // Lock 3D track & sticky stage pixel height on mobile so iOS address bar show/hide NEVER shifts #sets / Preorder / Refills below!
+    // Lock ONLY #build3dTrack total height in pixels on mobile so sections below (#sets, Preorder, #refills) NEVER jump when iOS toolbar hides/shows,
+    // while .build3d-sticky uses CSS calc(100dvh - 60px) so the 3D viewport fills 100% cleanly in BOTH toolbar-hidden (scroll down) AND toolbar-visible (scroll up) states!
     function lockMobile3dHeights(force = false) {
       const w = window.innerWidth;
       if (!force && w <= 960 && Math.abs(w - lockedWinW) < 2 && lockedStageH > 0) return;
@@ -4295,7 +4291,7 @@
       if (w <= 960 && build3dTrack && studio3dStage) {
         const stableH = Math.max(520, Math.min(window.innerHeight, screen.availHeight || window.innerHeight));
         lockedStageH = Math.max(460, stableH - headerH);
-        studio3dStage.style.height = lockedStageH + 'px';
+        studio3dStage.style.height = '';
         build3dTrack.style.height = Math.round(lockedStageH * 2.75) + 'px';
       } else if (build3dTrack && studio3dStage) {
         lockedStageH = 0;
@@ -4321,7 +4317,7 @@
     function getTrackScrollRange() {
       const rect = build3dTrack.getBoundingClientRect();
       const headerH = innerWidth <= 820 ? 60 : 66;
-      const stageH = lockedStageH || (studio3dStage ? studio3dStage.clientHeight : (innerHeight - headerH));
+      const stageH = (studio3dStage && studio3dStage.clientHeight) || lockedStageH || (innerHeight - headerH);
       const startY = window.scrollY + rect.top - headerH;
       const span = Math.max(1, rect.height - stageH);
       return { startY, span };
@@ -4576,7 +4572,7 @@
     const screwFrames = (window.HKit && window.THREE) ? HKit.screwSprites(40, 128) : null;
     const fallbackScrewSVG = `<svg class="scr flip-scr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#1EA7E1"/><path d="M14 20h12M20 14v12" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>`;
     const screwHintIcon = document.getElementById('screwHintIcon');
-    if (screwHintIcon && screwFrames) screwHintIcon.src = screwFrames[0];
+    if (screwHintIcon && screwFrames) screwHintIcon.src = screwFrames[screwFrames.length - 1];
 
     const setCardsGrid = document.getElementById('setCardsGrid');
     setCardsGrid.innerHTML = SETS.map(s => `
