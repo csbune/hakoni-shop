@@ -1246,27 +1246,33 @@
       margin-bottom: 24px;
     }
     .sets-bar h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; }
-    .sets-bar p { color: var(--muted); margin-top: 6px; font-size: 15.5px; }
-    .quick-picks { display: flex; flex-wrap: wrap; gap: 8px; }
-    .quick-chip {
-      min-height: 42px;
-      padding: 0 18px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      font-family: var(--hand-hl);
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .sets-bar p.sets-sub-inline {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 15.5px;
+      line-height: 1.75;
     }
-    .quick-chip:hover { border-color: var(--ink); color: var(--ink); }
-    .quick-chip.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .sets-screw-inline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    /* 3D Screw sprite has ~16% transparent margin below its cardboard disc -> pull bottom -5px so cardboard base sits flush on text baseline! */
+    .sets-screw-inline .screw-hint-ic {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: bottom;
+      margin: -10px 1px -8px 0;
+      flex-shrink: 0;
+    }
 
     /* Mobile Segmented Set Switcher (Hidden on Desktop, Active on <=960px!) */
     .mob-set-switcher { display: none; }
     .mob-set-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
@@ -1275,40 +1281,45 @@
       border-radius: 18px;
       margin-bottom: 10px;
     }
+    .mob-tab-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 22px) / 3);
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(28, 27, 26, 0.09);
+      z-index: 0;
+      pointer-events: none;
+      transform: translateX(calc(100% + 6px));
+      will-change: transform;
+    }
     .mob-set-tab {
+      position: relative;
+      z-index: 1;
       border: 0;
       background: transparent;
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       color: var(--ink-2);
-      transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      transition: color 0.18s ease;
     }
-    .mob-set-tab.active {
-      background: #FFFFFF;
-      color: var(--ink);
-      box-shadow: 0 4px 12px rgba(28, 27, 26, 0.09);
-    }
+    .mob-set-tab.active { color: var(--ink); }
     .mob-set-tab .mst-name {
-      font-family: var(--display);
-      font-size: 14px;
-      font-weight: 600;
+      font-family: var(--hand-hl);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-    }
-    .mob-set-tab .mst-badge {
-      font-family: var(--display);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--vermilion);
-      background: var(--vermilion-soft);
-      padding: 1px 6px;
-      border-radius: 99px;
     }
     .mob-set-tab .mst-price {
       font-family: var(--price-font);
@@ -1329,24 +1340,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .mob-set-diff span { display: inline; }
-    .sets-screw-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: -8px 0 20px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .sets-screw-hint .screw-hint-ic {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
-    }
     .mob-set-diff strong { color: var(--vermilion); font-weight: 600; }
 
     .set-cards-3 {
@@ -1433,10 +1429,10 @@
     }
     .kit-back-head h4 { font-size: 18px; font-weight: 600; color: var(--ink); }
     .kit-back-head small { display: block; font-size: 12.5px; color: var(--muted); }
-    /* Fixed 3D Screw Flip Anchor: stays stationary while ONLY the card rotates; no drawn outer ring (uses the 3D cardboard hole as its natural circle!) */
+    /* Fixed 3D Screw Flip Anchor: cardboard disc bottom edge sits flush with the piece-count tag baseline! */
     .flip-toggle-btn {
       position: absolute;
-      top: 11px;
+      top: 2px;
       right: 12px;
       z-index: 12;
       width: 50px;
@@ -1595,6 +1591,10 @@
       padding: 2px 10px 4px;
       background: #FFFFFF;
     }
+    /* Slightly scale down Builder cardboard house so its soft bottom floor shadow breathes cleanly above the price section */
+    #set-builder .carousel-slide.slide-toy {
+      padding: 10px 18px 20px;
+    }
     .carousel-slide.slide-toy img {
       width: 100%;
       height: 100%;
@@ -1714,7 +1714,15 @@
       flex: 1;
     }
     .card-role { font-size: 13px; color: var(--muted); }
-    .card-name { font-size: 24px; font-weight: 600; margin-top: 2px; color: var(--ink); }
+    .card-name {
+      font-family: var(--hand-hl);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: 0.01em;
+      margin-top: 2px;
+      color: var(--ink);
+    }
     .card-price-row { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 8px; }
     .card-price {
       font-family: var(--price-font);
@@ -2583,14 +2591,9 @@
     }
     @media (max-width: 960px) {
       /* Mobile & Half-Screen Swipeable Horizontal Set Carousel Synced 2-Way with Segmented Tabs! */
-      .quick-picks { display: none; }
       .mob-set-switcher { display: block; margin-bottom: 6px; }
-      .sets-screw-hint {
-        display: flex;
-        justify-content: center;
-        margin: 0 0 14px;
-        font-size: 13px;
-      }
+      .sets-bar p.sets-sub-inline { font-size: 14.5px; }
+      .sets-screw-inline .screw-hint-ic { width: 32px; height: 32px; margin: -8px 1px -7px 0; }
       .set-cards-3 {
         display: flex;
         overflow-x: auto;
@@ -2643,9 +2646,9 @@
     @media (max-width: 920px) {
       .safety-reels-sec { padding-top: 38px; }
       .safety-l-grid { grid-template-columns: minmax(0, 1fr); }
-      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 24px 18px 14px; min-width: 0; }
-      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 10px 16px; min-width: 0; }
-      .sage-video-box { max-width: 100%; width: 100%; aspect-ratio: 9 / 13.4; border-radius: 20px; }
+      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 24px 16px; min-width: 0; }
+      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 24px 24px; min-width: 0; }
+      .sage-video-box { max-width: 100%; width: 100%; aspect-ratio: 9 / 13.6; border-radius: 20px; }
       .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; min-width: 0; }
       .reels-brush-bg { left: -8px; width: calc(100% + 16px); }
       .sage-fillet { display: none; }
@@ -2679,7 +2682,7 @@
       .hero-actions .btn { flex: 1; min-width: 140px; padding: 0 14px; }
       .hero-collage-cutout { width: 100%; margin: 0; padding: 6px 0; }
       .hero-collage-cutout img { max-width: 100%; }
-      /* Focused Mobile Reels: Large card (~86% screen), minimal 16px right peek, 0px left sliver of previous video! */
+      /* Focused Mobile Reels: Clear focal card + generous ~48px next-card right peek + strictly 0px left sliver! */
       .reels-track {
         gap: 22px;
         margin: 0 calc(-1 * var(--gut));
@@ -2688,8 +2691,8 @@
         scroll-padding-right: var(--gut);
       }
       .reel-card {
-        flex: 0 0 calc(100vw - 56px);
-        max-width: 376px;
+        flex: 0 0 calc(100vw - 88px);
+        max-width: 344px;
         aspect-ratio: 9 / 14;
         scroll-snap-align: start;
         scroll-snap-stop: always;
@@ -3106,18 +3109,14 @@
         <div>
           <span class="eyebrow">Choose your toolkit</span>
           <h2>เลือกชุดที่ใช่สำหรับนักประดิษฐ์บ้านคุณ</h2>
-          <p>ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น</p>
-        </div>
-        <div class="quick-picks" role="group" aria-label="ช่วยเลือกชุด">
-          <button type="button" class="quick-chip" data-pick="starter">เริ่มลองเล่น</button>
-          <button type="button" class="quick-chip active" data-pick="builder">คุ้มสุดทั้งบ้าน</button>
-          <button type="button" class="quick-chip" data-pick="racer">อยากได้ล้อวิ่งได้</button>
+          <p class="sets-sub-inline">ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น · <span class="sets-screw-inline"><img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true"><span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span></span></p>
         </div>
       </div>
 
-      <!-- Mobile Focused Segmented Comparison Switcher (Eliminates Endless Vertical Card Stack!) -->
+      <!-- Mobile Focused Segmented Comparison Switcher (Real-Time Sliding Pill Synced With Card Swipe!) -->
       <div class="mob-set-switcher" id="mobSetSwitcher">
         <div class="mob-set-tabs" role="tablist" aria-label="เปรียบเทียบชุดสินค้า">
+          <span class="mob-tab-pill" id="mobTabPill" aria-hidden="true"></span>
           <button type="button" class="mob-set-tab" data-mob-pick="starter" role="tab" aria-selected="false">
             <span class="mst-name">Starter</span>
             <span class="mst-price">฿890</span>
@@ -3134,11 +3133,6 @@
         <div class="mob-set-diff" id="mobSetDiff">
           <span>ชุด Starter ครบเซ็ต + เพิ่มบานพับ 5</span>
         </div>
-      </div>
-
-      <div class="sets-screw-hint">
-        <img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true">
-        <span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span>
       </div>
 
       <div class="set-cards-3" id="setCardsGrid"></div>
@@ -3223,22 +3217,22 @@
       <div class="sec-head">
         <span class="eyebrow">One box, endless ideas</span>
         <h2>กล่องใบเดียว สร้างได้อีกเยอะ</h2>
-        <p>ลองใช้นิ้วลากหมุนดูโมเดล 3D ด้านล่าง — ทั้งหมดทำจากกล่องและชิ้นส่วนชุดเดียวกัน</p>
+        <p>ทั้งหมดทำจากกล่องชุดเดียวกัน</p>
       </div>
 
       <div class="proj3d-grid">
         <article class="proj3d-card">
-          <div class="proj3d-view" data-proj="rocket"><span class="spin-badge">↻ ลากหมุน 3D</span></div>
+          <div class="proj3d-view" data-proj="rocket"></div>
           <h3>จรวดอวกาศ</h3>
           <p>หัวจรวดพับจากแถบเดียว ครีบยึดสกรู 4 ด้าน ตั้งโชว์หรือถือเล่นได้จริง</p>
         </article>
         <article class="proj3d-card">
-          <div class="proj3d-view" data-proj="robot"><span class="spin-badge">↻ ลากหมุน 3D</span></div>
+          <div class="proj3d-view" data-proj="robot"></div>
           <h3>หัวหุ่นยนต์สวมได้</h3>
           <p>กล่องใบเดียว เจาะตา กลิ้งรอยปาก ยึดมุม 90° สวมแปลงร่างได้เลย</p>
         </article>
         <article class="proj3d-card">
-          <div class="proj3d-view" data-proj="castle"><span class="spin-badge">↻ ลากหมุน 3D</span></div>
+          <div class="proj3d-view" data-proj="castle"></div>
           <h3>ปราสาทอัศวิน</h3>
           <p>สะพานชักพับลงตามรอยกลิ้ง หอคอย 4 มุม เล่นกับฟิกเกอร์ที่มีอยู่ได้</p>
         </article>
@@ -3276,11 +3270,11 @@
 
         <article class="kid-tile">
           <div class="kid-tile-photo">
-            <img src="assets/kid-antlers.png" alt="เด็กสวมหมวกเขากวางและเสื้อเกราะกล่องกระดาษ">
+            <img src="assets/kid-shop.jpg" alt="ร้านเบเกอรี่จำลองจากกล่องพัสดุพร้อมบานพับและสกรูสีฟ้า">
           </div>
           <div class="kid-tile-cap">
-            <strong>หมวกและเกราะนักผจญภัย</strong>
-            <span>กลิ้งรอยพับโค้งเป็นหมวก · ใส่ไปงานกิจกรรมโรงเรียน</span>
+            <strong>ร้านเบเกอรี่จำลองจากกล่องพัสดุ</strong>
+            <span>ประกอบเคาน์เตอร์ + เตาอบบานพับเปิดปิด · เล่นบทบาทสมมติได้ทั้งวัน</span>
           </div>
         </article>
 
@@ -3306,11 +3300,11 @@
 
         <article class="kid-tile">
           <div class="kid-tile-photo">
-            <img src="assets/kid-drawing.jpg" alt="เด็กกำลังวาดภาพสีเทียนลงบนกล่องพัสดุ">
+            <img src="assets/kid-racetrack.jpg" alt="สนามแข่งรถและทางลาดกล่องกระดาษพร้อมรถของเล่นวิ่งลงทางลาด">
           </div>
           <div class="kid-tile-cap">
-            <strong>วาดบ้านในฝันก่อนตัดประกอบ</strong>
-            <span>กล่องพัสดุทุกใบกลายเป็นสมุดวาดรูป 3 มิติของลูก</span>
+            <strong>สนามแข่งรถและทางลาดกล่องกระดาษ</strong>
+            <span>ต่อทางลาดหลายชั้น + ตัวยึดมุม 90° · ปล่อยรถวิ่งแข่งกันได้จริง</span>
           </div>
         </article>
       </div>
@@ -4505,7 +4499,7 @@
           ['สกรูยาว + สั้น', '×140', false, false, false],
           ['ตัวยึดมุม 90°', '×24', false, false, false],
           ['บานพับเปิดปิด', 'ไม่มี', true, false, true],
-          ['ชุดล้อยาง 4 ล้อ', 'ไม่มี', true, false, true],
+          ['ชุดล้อยาง', 'ไม่มี', true, false, true],
           ['คู่มือโปรเจกต์', 'ไม่มีในชุดนี้', true, false, true]
         ],
         parts:[
@@ -4517,7 +4511,7 @@
           { img:'assets/flip-icons/screw-long.jpg', name:'สกรูยาว', qty:'70' },
           { img:'assets/flip-icons/corner.jpg', name:'ตัวยึดมุม 90°', qty:'24' },
           { img:'assets/flip-icons/hinge.jpg', name:'บานพับเปิด-ปิด', qty:'0', off:true },
-          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง 4 ล้อ', qty:'0', off:true },
+          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง', qty:'0', off:true },
           { img:'assets/flip-icons/book.jpg', name:'คู่มือโปรเจกต์', qty:'0', off:true }
         ]
       },
@@ -4531,7 +4525,7 @@
           ['สกรูยาว + สั้น', '×140', false, false, false],
           ['ตัวยึดมุม 90°', '×24', false, false, false],
           ['บานพับเปิดปิด', '×5', false, true, false],
-          ['ชุดล้อยาง 4 ล้อ', 'ไม่มี', true, false, true],
+          ['ชุดล้อยาง', 'ไม่มี', true, false, true],
           ['คู่มือโปรเจกต์', 'แถมฟรี', false, true, true]
         ],
         parts:[
@@ -4543,7 +4537,7 @@
           { img:'assets/flip-icons/screw-long.jpg', name:'สกรูยาว', qty:'70' },
           { img:'assets/flip-icons/corner.jpg', name:'ตัวยึดมุม 90°', qty:'24' },
           { img:'assets/flip-icons/hinge.jpg', name:'บานพับเปิด-ปิด', qty:'5', hi:true },
-          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง 4 ล้อ', qty:'0', off:true },
+          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง', qty:'0', off:true },
           { img:'assets/flip-icons/book.jpg', name:'คู่มือโปรเจกต์', qty:'1', hi:true }
         ]
       },
@@ -4557,7 +4551,7 @@
           ['สกรูยาว + สั้น', '×190', false, true, false],
           ['ตัวยึดมุม 90°', '×24', false, false, false],
           ['บานพับเปิดปิด', '×5', false, false, false],
-          ['ชุดล้อยาง 4 ล้อ', '×4', false, true, false],
+          ['ชุดล้อยาง', '×4', false, true, false],
           ['คู่มือโปรเจกต์', 'แถมฟรี', false, true, true]
         ],
         parts:[
@@ -4569,7 +4563,7 @@
           { img:'assets/flip-icons/screw-long.jpg', name:'สกรูยาว', qty:'70' },
           { img:'assets/flip-icons/corner.jpg', name:'ตัวยึดมุม 90°', qty:'24' },
           { img:'assets/flip-icons/hinge.jpg', name:'บานพับเปิด-ปิด', qty:'5' },
-          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง 4 ล้อ', qty:'4', hi:true },
+          { img:'assets/flip-icons/wheel.jpg', name:'ชุดล้อยาง', qty:'4', hi:true },
           { img:'assets/flip-icons/book.jpg', name:'คู่มือโปรเจกต์', qty:'1', hi:true }
         ]
       }
@@ -4791,18 +4785,29 @@
       });
     });
 
-    // Desktop Quick-Picks + Mobile Segmented Switcher <-> Horizontal Swipeable Set Cards (2-Way Synced!)
+    // Mobile Segmented Switcher <-> Horizontal Swipeable Set Cards (Continuous Real-Time Gliding Pill Sync!)
     const mobSetDiff = document.getElementById('mobSetDiff');
+    const mobTabPill = document.getElementById('mobTabPill');
     const setCardsArr = [...setCardsGrid.querySelectorAll('.hk-card')];
-    let syncSetLock = false;
-    let syncSetUnlockT = null;
-    let setScrollT = null;
     let activeMobSet = 'builder';
+    let setScrollRaf = 0;
+
+    function getCardCenterScrollLeft(idx) {
+      const target = setCardsArr[idx];
+      if (!target) return 0;
+      const maxS = Math.max(0, setCardsGrid.scrollWidth - setCardsGrid.clientWidth);
+      return Math.min(maxS, Math.max(0, target.offsetLeft - (setCardsGrid.clientWidth - target.offsetWidth) / 2));
+    }
+
+    function setMobPillPos(p) {
+      if (!mobTabPill) return;
+      const clamped = Math.max(0, Math.min(2, p));
+      mobTabPill.style.transform = `translateX(calc(${(clamped * 100).toFixed(3)}% + ${(clamped * 6).toFixed(2)}px))`;
+    }
 
     function updateSetTabsUI(pickId) {
       if (pickId === activeMobSet) return;
       activeMobSet = pickId;
-      document.querySelectorAll('.quick-chip').forEach(x => x.classList.toggle('active', x.dataset.pick === pickId));
       document.querySelectorAll('[data-mob-pick]').forEach(t => {
         const active = t.dataset.mobPick === pickId;
         t.classList.toggle('active', active);
@@ -4813,46 +4818,43 @@
       if (hitSet && mobSetDiff) mobSetDiff.innerHTML = '<span>' + hitSet.diffHtml + '</span>';
     }
 
-    function scrollSetCardIntoCenter(pickId, behavior = 'smooth') {
-      const target = document.getElementById('set-' + pickId);
-      if (!target || setCardsGrid.scrollWidth <= setCardsGrid.clientWidth + 4) return;
-      const left = target.offsetLeft - (setCardsGrid.clientWidth - target.offsetWidth) / 2;
-      clearTimeout(setScrollT);
-      clearTimeout(syncSetUnlockT);
-      syncSetLock = true;
-      setCardsGrid.scrollTo({ left: Math.max(0, left), behavior });
-      syncSetUnlockT = setTimeout(() => { syncSetLock = false; }, behavior === 'smooth' ? 680 : 80);
+    function syncTabsToScrollLive() {
+      setScrollRaf = 0;
+      if (innerWidth > 960 || setCardsGrid.scrollWidth <= setCardsGrid.clientWidth + 4) return;
+      const s0 = getCardCenterScrollLeft(0);
+      const s1 = getCardCenterScrollLeft(1);
+      const s2 = getCardCenterScrollLeft(2);
+      const sl = setCardsGrid.scrollLeft;
+      let p = 1;
+      if (sl <= s1) p = s1 > s0 ? Math.max(0, (sl - s0) / (s1 - s0)) : 0;
+      else p = s2 > s1 ? 1 + Math.min(1, (sl - s1) / (s2 - s1)) : 2;
+      setMobPillPos(p);
+      const nearIdx = Math.max(0, Math.min(2, Math.round(p)));
+      if (setCardsArr[nearIdx]) updateSetTabsUI(setCardsArr[nearIdx].dataset.card);
     }
 
-    function selectKitFocus(pickId, pulseDesktop = true) {
+    function scrollSetCardIntoCenter(pickId, behavior = 'smooth') {
+      const idx = SETS.findIndex(s => s.id === pickId);
+      if (idx < 0 || setCardsGrid.scrollWidth <= setCardsGrid.clientWidth + 4) return;
+      const left = getCardCenterScrollLeft(idx);
+      setCardsGrid.scrollTo({ left, behavior });
+      if (behavior !== 'smooth') setMobPillPos(idx);
+    }
+
+    function selectKitFocus(pickId) {
       updateSetTabsUI(pickId);
       if (innerWidth <= 960) {
         scrollSetCardIntoCenter(pickId, 'smooth');
-      } else if (pulseDesktop) {
-        const target = document.getElementById('set-' + pickId);
-        if (target) {
-          target.classList.add('pulse-hi');
-          setTimeout(() => target.classList.remove('pulse-hi'), 1500);
-        }
       }
     }
 
     // Center "Builder" initially on Mobile/Half-Screen without jumping the page!
     if (innerWidth <= 960) requestAnimationFrame(() => scrollSetCardIntoCenter('builder', 'instant'));
 
-    // Sync top segmented tabs automatically as user swipes left/right through Set Cards!
+    // Continuous 60fps real-time sync: pill glides in lockstep with cards as you swipe!
     setCardsGrid.addEventListener('scroll', () => {
-      if (syncSetLock || innerWidth > 960) return;
-      clearTimeout(setScrollT);
-      setScrollT = setTimeout(() => {
-        const center = setCardsGrid.scrollLeft + setCardsGrid.clientWidth / 2;
-        let bestCard = setCardsArr[0], bestDist = Infinity;
-        setCardsArr.forEach(c => {
-          const d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - center);
-          if (d < bestDist) { bestDist = d; bestCard = c; }
-        });
-        if (bestCard) updateSetTabsUI(bestCard.dataset.card);
-      }, 110);
+      if (innerWidth > 960) return;
+      if (!setScrollRaf) setScrollRaf = requestAnimationFrame(syncTabsToScrollLive);
     }, { passive: true });
 
     const setsPrev = document.getElementById('setsPrev');
@@ -4860,16 +4862,13 @@
     const stepSetBy = dir => {
       const curIdx = Math.max(0, setCardsArr.findIndex(c => c.classList.contains('mob-active')));
       const nextIdx = Math.max(0, Math.min(setCardsArr.length - 1, curIdx + dir));
-      selectKitFocus(setCardsArr[nextIdx].dataset.card, false);
+      selectKitFocus(setCardsArr[nextIdx].dataset.card);
     };
     if (setsPrev) setsPrev.addEventListener('click', () => stepSetBy(-1));
     if (setsNext) setsNext.addEventListener('click', () => stepSetBy(1));
 
-    document.querySelectorAll('.quick-chip').forEach(ch => {
-      ch.addEventListener('click', () => selectKitFocus(ch.dataset.pick, true));
-    });
     document.querySelectorAll('[data-mob-pick]').forEach(tab => {
-      tab.addEventListener('click', () => selectKitFocus(tab.dataset.mobPick, false));
+      tab.addEventListener('click', () => selectKitFocus(tab.dataset.mobPick));
     });
 
     /* =======================================================
