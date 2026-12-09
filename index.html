@@ -1373,7 +1373,7 @@
       transform: rotateY(180deg);
       opacity: 0;
       pointer-events: none;
-      padding: 20px 20px 22px;
+      padding: 16px 20px 22px;
       z-index: 1;
     }
     .hk-card.is-flipped .card-face-front {
@@ -1394,35 +1394,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 10px;
+      min-height: 46px;
+      padding: 0 56px 10px 0;
       border-bottom: 1px solid var(--rule);
       margin-bottom: 6px;
     }
     .kit-back-head h4 { font-size: 18px; font-weight: 600; color: var(--ink); }
     .kit-back-head small { display: block; font-size: 12.5px; color: var(--muted); }
+    /* Fixed 3D Screw Flip Anchor: stays stationary while ONLY the card rotates; no drawn outer ring (uses the 3D cardboard hole as its natural circle!) */
     .flip-toggle-btn {
-      width: 42px;
-      height: 42px;
+      position: absolute;
+      top: 11px;
+      right: 12px;
+      z-index: 12;
+      width: 50px;
+      height: 50px;
       padding: 0;
-      border-radius: 50%;
-      border: 1px solid var(--rule);
-      background: var(--paper-tint);
-      color: var(--ink);
+      border: 0;
+      background: transparent;
+      box-shadow: none;
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .flip-toggle-btn:hover {
-      background: #FFFFFF;
-      border-color: var(--crayon-sky);
-      transform: scale(1.07);
-      box-shadow: 0 4px 12px rgba(30, 167, 225, 0.18);
+      transform: scale(1.08);
+    }
+    .flip-toggle-btn:active {
+      transform: scale(0.95);
+    }
+    .flip-toggle-btn:focus-visible {
+      outline: 2px solid var(--vermilion);
+      outline-offset: 2px;
+      border-radius: 50%;
     }
     .flip-toggle-btn .flip-scr {
-      width: 34px;
-      height: 34px;
+      width: 50px;
+      height: 50px;
       object-fit: contain;
       display: block;
       pointer-events: none;
@@ -1490,13 +1499,13 @@
     }
     .kit-list-1to1 li.is-hi .kit-row-badge { background: var(--vermilion-soft); color: var(--vermilion); }
 
-    /* Top Metadata: Left = pcs ONLY; Right = ★ ขายดี on Builder + Flip Button */
+    /* Top Metadata: Left = pcs + ★ ขายดี; Right space reserved for fixed 3D Screw Anchor */
     .card-top {
       display: flex;
       align-items: center;
       gap: 8px;
-      min-height: 30px;
-      padding: 18px 20px 6px;
+      min-height: 56px;
+      padding: 14px 66px 6px 20px;
     }
     .pcs-tag {
       font-family: var(--price-font);
@@ -1517,7 +1526,6 @@
       border-radius: var(--r-pill);
       transform: rotate(-2deg);
     }
-    .card-top .flip-toggle-btn { margin-left: auto; }
 
     /* Seamless Borderless 2-Slide Stage (Pure White Studio Toy + Pure White Studio Box + Floating Translucent Dots!) */
     .card-carousel {
@@ -4317,15 +4325,15 @@
     const setCardsGrid = document.getElementById('setCardsGrid');
     setCardsGrid.innerHTML = SETS.map(s => `
       <article class="hk-card ${s.isBest ? 'best mob-active' : ''}" id="set-${s.id}" data-card="${s.id}">
+        <button type="button" class="flip-toggle-btn" data-flip-card data-set-name="${s.name}" aria-label="หมุนสกรูดูรายการอุปกรณ์ในชุด ${s.name}" title="หมุนดูอุปกรณ์ในชุด">
+          ${screwFrames ? `<img class="flip-scr" src="${screwFrames[0]}" alt="">` : fallbackScrewSVG}
+        </button>
         <div class="card-flip-stage">
-          <!-- FRONT FACE (CLEAN TEXT SPECS + CRAYON BOX SLIDE 2 + 3D ROLLING BLUE SCREW FLIP BUTTON!) -->
+          <!-- FRONT FACE (CLEAN TEXT SPECS + CRAYON BOX SLIDE 2; 3D SCREW PINNED ABOVE STAGE!) -->
           <div class="card-face card-face-front">
             <div class="card-top">
               <span class="pcs-tag">${s.pcs}</span>
               ${s.isBest ? '<span class="best-stamp">★ ขายดี</span>' : ''}
-              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="หมุนสกรูดูรายการอุปกรณ์ในชุด ${s.name}" title="หมุนดูอุปกรณ์ในชุด">
-                ${screwFrames ? `<img class="flip-scr" src="${screwFrames[0]}" alt="">` : fallbackScrewSVG}
-              </button>
             </div>
 
             <div class="card-carousel" data-carousel tabindex="0" role="region" aria-label="ภาพชุด ${s.name}">
@@ -4384,9 +4392,6 @@
                 <h4>อุปกรณ์ในชุด ${s.name}</h4>
                 <small>ทั้งหมด ${s.pcs}</small>
               </div>
-              <button type="button" class="flip-toggle-btn" data-flip-card aria-label="หมุนสกรูกลับหน้าการ์ดชุด ${s.name}" title="กลับหน้าการ์ด">
-                ${screwFrames ? `<img class="flip-scr" src="${screwFrames[screwFrames.length - 1]}" alt="">` : fallbackScrewSVG}
-              </button>
             </div>
             <ul class="kit-list-1to1">
               ${s.parts.map(p => `
@@ -4489,6 +4494,9 @@
         btn.addEventListener('click', e => {
           e.stopPropagation();
           const flipped = card.classList.toggle('is-flipped');
+          const sName = btn.dataset.setName || '';
+          btn.setAttribute('aria-label', flipped ? `หมุนสกรูกลับหน้าการ์ดชุด ${sName}` : `หมุนสกรูดูรายการอุปกรณ์ในชุด ${sName}`);
+          btn.setAttribute('title', flipped ? 'กลับหน้าการ์ด' : 'หมุนดูอุปกรณ์ในชุด');
           spinCardScrews(flipped);
         });
       });
