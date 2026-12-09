@@ -766,7 +766,7 @@
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       padding: 4px 2px 12px;
       cursor: grab;
     }
@@ -1073,7 +1073,8 @@
     }
     .build3d-track {
       position: relative;
-      height: 360vh;
+      height: 340vh;
+      height: 340svh;
     }
     .build3d-sticky {
       position: sticky;
@@ -1309,12 +1310,18 @@
     .mob-set-diff {
       text-align: center;
       font-size: 13px;
+      line-height: 1.45;
       color: var(--ink-2);
       background: rgba(255, 255, 255, 0.72);
-      border-radius: var(--r-pill);
-      padding: 7px 14px;
+      border-radius: 18px;
+      padding: 8px 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 14px;
     }
+    .mob-set-diff span { display: inline; }
     .mob-set-diff strong { color: var(--vermilion); font-weight: 600; }
 
     .set-cards-3 {
@@ -2285,19 +2292,21 @@
        ======================================================= */
     dialog.tool-dlg {
       width: min(94vw, 940px);
-      max-height: 90vh;
+      max-height: 90svh;
       padding: 0;
       border: 1px solid var(--rule);
       border-radius: var(--r-xl);
       background: var(--paper);
       box-shadow: var(--sh-pop);
       overflow: hidden;
+      outline: none;
     }
+    dialog.tool-dlg:focus { outline: none; }
     dialog.tool-dlg::backdrop { background: rgba(28, 27, 26, 0.48); backdrop-filter: blur(6px); }
     .dlg-wrap {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      max-height: 90vh;
+      max-height: 90svh;
       overflow-y: auto;
       position: relative;
     }
@@ -2315,6 +2324,13 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dlg-x:focus, .dlg-x:focus-visible {
+      outline: none;
+      border-color: var(--rule-strong);
+      background: #EFECE5;
     }
     .dlg-x:hover { background: var(--ink); color: #FFF; border-color: var(--ink); }
     .dlg-left {
@@ -2550,8 +2566,8 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        touch-action: pan-x pan-y;
         gap: 14px;
         margin: 0 calc(-1 * var(--gut));
         padding: 4px var(--gut) 14px;
@@ -2564,7 +2580,9 @@
         flex: 0 0 86%;
         max-width: 390px;
         scroll-snap-align: center;
+        scroll-snap-stop: always;
       }
+      .set-cards-3 .card-carousel { touch-action: pan-x pan-y; }
       .set-cards-3 .hk-card:hover { transform: none; }
       .sets-mob-nav { display: flex; }
       .faq-list { grid-template-columns: minmax(0, 1fr); }
@@ -2572,9 +2590,9 @@
     @media (max-width: 920px) {
       .safety-reels-sec { padding-top: 38px; }
       .safety-l-grid { grid-template-columns: minmax(0, 1fr); }
-      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 26px 22px 18px; min-width: 0; }
-      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 22px 26px; min-width: 0; }
-      .sage-video-box { max-width: 280px; }
+      .sage-arm { grid-column: 1; grid-row: 1; border-radius: 28px 28px 0 0; padding: 24px 18px 14px; min-width: 0; }
+      .sage-pillar { grid-column: 1; grid-row: 2; border-radius: 0 0 28px 28px; padding: 0 10px 16px; min-width: 0; }
+      .sage-video-box { max-width: 100%; width: 100%; aspect-ratio: 9 / 13.4; border-radius: 20px; }
       .reels-notch { grid-column: 1; grid-row: 3; padding: 48px 0 20px 0; min-width: 0; }
       .reels-brush-bg { left: -8px; width: calc(100% + 16px); }
       .sage-fillet { display: none; }
@@ -2608,15 +2626,30 @@
       .hero-actions .btn { flex: 1; min-width: 140px; padding: 0 14px; }
       .hero-collage-cutout { width: 100%; margin: 0; padding: 6px 0; }
       .hero-collage-cutout img { max-width: 100%; }
-      .reel-card { flex: 0 0 232px; }
+      /* Focused Mobile Reels: Large card (~86% screen), minimal 16px right peek, 0px left sliver of previous video! */
+      .reels-track {
+        gap: 22px;
+        margin: 0 calc(-1 * var(--gut));
+        padding: 4px var(--gut) 12px;
+        scroll-padding-left: var(--gut);
+        scroll-padding-right: var(--gut);
+      }
+      .reel-card {
+        flex: 0 0 calc(100vw - 56px);
+        max-width: 376px;
+        aspect-ratio: 9 / 14;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .reel-card:hover { transform: none; }
 
       .tool-float-item { width: 286px; }
       .tool-canvas { width: 286px; height: 204px; transform: none; }
       .flow-track { gap: 22px; padding: 0 18px; }
       .build3d-sec { scroll-margin-top: 60px; }
-      .build3d-track { height: 320vh; }
+      .build3d-track { height: 260svh; }
       .build3d-sticky { top: 60px; height: calc(100svh - 60px); }
-      #bench3d { top: 160px; bottom: -12vh; }
+      #bench3d { top: 156px; bottom: -10svh; }
       .b3d-hint { display: none; }
 
       .kit-row-right img { width: 88px; height: 32px; }
@@ -2632,16 +2665,17 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        touch-action: pan-x pan-y;
         gap: 14px;
         margin: 0 calc(-1 * var(--gut));
         padding: 4px var(--gut) 12px;
+        scroll-padding-left: var(--gut);
         cursor: grab;
       }
       .refill-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
       .refill-grid::-webkit-scrollbar { display: none; }
-      .refill-grid .rf-card { flex: 0 0 84%; max-width: 340px; scroll-snap-align: start; }
+      .refill-grid .rf-card { flex: 0 0 84%; max-width: 340px; scroll-snap-align: start; scroll-snap-stop: always; }
       .refill-grid .rf-card:hover { transform: none; }
       .refill-grid.is-single .rf-card { flex: 0 0 100%; max-width: 100%; }
       .refills-mob-nav { display: flex; }
@@ -2651,10 +2685,11 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
         gap: 14px;
         margin: 0 calc(-1 * var(--gut));
         padding: 4px var(--gut) 10px;
+        scroll-padding-left: var(--gut);
         scrollbar-width: none;
         cursor: grab;
         user-select: none;
@@ -2662,7 +2697,7 @@
       }
       .kid-gallery.is-dragging { cursor: grabbing; scroll-snap-type: none; }
       .kid-gallery::-webkit-scrollbar { display: none; }
-      .kid-tile { flex: 0 0 84%; scroll-snap-align: start; }
+      .kid-tile { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
       .kid-gallery-nav { display: flex; }
 
       /* Mobile Horizontal Swipeable Parent Reviews */
@@ -2671,14 +2706,15 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
         gap: 14px;
         margin: 34px calc(-1 * var(--gut)) 0;
         padding: 4px var(--gut) 10px;
+        scroll-padding-left: var(--gut);
         scrollbar-width: none;
       }
       .reviews-row::-webkit-scrollbar { display: none; }
-      .reviews-row .rev-card { flex: 0 0 86%; scroll-snap-align: start; }
+      .reviews-row .rev-card { flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; }
 
       .why-crayon-patch { width: 136px; height: 136px; }
       .why-crayon-cv { width: 124px; height: 124px; }
@@ -3043,7 +3079,7 @@
           </button>
         </div>
         <div class="mob-set-diff" id="mobSetDiff">
-          ชุด <strong>Builder</strong> เพิ่มบานพับ ×5 + แถมฟรีคู่มือโปรเจกต์
+          <span>ชุด <strong>Builder</strong> เพิ่มบานพับ ×5 + แถมฟรีคู่มือโปรเจกต์</span>
         </div>
       </div>
 
@@ -3362,7 +3398,7 @@
   </footer>
 
   <!-- TOOL DETAIL MODAL (<dialog> WITH CLEAN V5 ARTWORK + REAL VIDEO, NO 3D TAB) -->
-  <dialog class="tool-dlg" id="toolDlg" aria-labelledby="dlgTitle">
+  <dialog class="tool-dlg" id="toolDlg" tabindex="-1" aria-labelledby="dlgTitle">
     <div class="dlg-wrap">
       <button type="button" class="dlg-x" id="dlgClose" aria-label="ปิด">×</button>
       <div class="dlg-left">
@@ -3723,15 +3759,23 @@
 
     /* =======================================================
        1C. HORIZONTAL PORTRAIT CREATION VIDEO CARDS (#REELS)
-           - Click card -> plays inline! Never shifts visible cards (e.g. clicking Card 2 keeps Card 1 in place!)
-           - Only nudges smoothly if clicked card is partially clipped at edge!
-           - Auto-pauses when scrolled offscreen or tab hidden (0% idle GPU!)
+           - Auto-plays active card when scrolled into view (just like Safety video!)
+           - Auto-plays next/prev card immediately when swiping or tapping arrows
+           - Zero previous-card sliver on play/pause (never nudges left -20px!)
+           - Auto-pauses offscreen or when tab hidden (0% idle GPU!)
        ======================================================= */
     (function initReelCards() {
-      const sec = document.getElementById('reels');
       const track = document.getElementById('reelsTrack');
       if (!track) return;
       const cards = [...track.querySelectorAll('[data-reel-card]')];
+      if (!cards.length) return;
+
+      let reelsInView = false;
+      let activeIdx = 0;
+      let userPausedIdx = -1;
+      let reelScrollTimer = null;
+
+      const getPadLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
 
       function pauseAll(exceptCard) {
         cards.forEach(c => {
@@ -3742,30 +3786,90 @@
         });
       }
 
-      if (track) {
-        const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) pauseAll(null); }, { threshold: 0.05 });
-        io.observe(track);
+      function playCardAt(idx, isManual = false) {
+        const card = cards[idx];
+        if (!card) return;
+        const vid = card.querySelector('video');
+        if (!vid) return;
+        activeIdx = idx;
+        if (!isManual && userPausedIdx === idx) return;
+        if (!reelsInView && !isManual) return;
+        pauseAll(card);
+        vid.play().then(() => card.classList.add('is-playing')).catch(() => {});
       }
-      document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(null); });
 
-      cards.forEach(card => {
+      function detectActiveIndex() {
+        const padLeft = getPadLeft();
+        const refX = track.scrollLeft + padLeft;
+        let best = 0, bestDist = Infinity;
+        cards.forEach((c, i) => {
+          const d = Math.abs(c.offsetLeft - refX);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        return best;
+      }
+
+      function snapToCard(idx) {
+        const next = Math.max(0, Math.min(cards.length - 1, idx));
+        const padLeft = getPadLeft();
+        track.scrollTo({ left: Math.max(0, cards[next].offsetLeft - padLeft), behavior: 'smooth' });
+        if (next !== activeIdx) {
+          userPausedIdx = -1;
+          activeIdx = next;
+          if (reelsInView) playCardAt(next, false);
+        }
+      }
+
+      const io = new IntersectionObserver(([e]) => {
+        reelsInView = e.isIntersecting;
+        if (reelsInView && !document.hidden) {
+          activeIdx = detectActiveIndex();
+          playCardAt(activeIdx, false);
+        } else {
+          pauseAll(null);
+        }
+      }, { threshold: 0.35 });
+      io.observe(track);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseAll(null);
+        else if (reelsInView) playCardAt(activeIdx, false);
+      });
+
+      // Auto-play the newly focused video when user swipes horizontally!
+      track.addEventListener('scroll', () => {
+        clearTimeout(reelScrollTimer);
+        reelScrollTimer = setTimeout(() => {
+          const next = detectActiveIndex();
+          if (next !== activeIdx) {
+            userPausedIdx = -1;
+            activeIdx = next;
+            if (reelsInView && !document.hidden) playCardAt(next, false);
+          }
+        }, 120);
+      }, { passive: true });
+
+      cards.forEach((card, idx) => {
         const vid = card.querySelector('video');
         const muteBtn = card.querySelector('[data-reel-mute]');
 
         const togglePlay = () => {
           if (!vid) return;
-          // Only nudge scroll if the clicked card is partially clipped off the left/right edge!
+          // If user tapped a partially peeking off-screen card, snap it cleanly flush (NEVER shift left -20px!)
           const trackRect = track.getBoundingClientRect();
           const cardRect = card.getBoundingClientRect();
-          if (cardRect.right > trackRect.right - 8) {
-            track.scrollBy({ left: cardRect.right - trackRect.right + 20, behavior: 'smooth' });
-          } else if (cardRect.left < trackRect.left + 8) {
-            track.scrollBy({ left: cardRect.left - trackRect.left - 20, behavior: 'smooth' });
+          const isClipped = cardRect.right > trackRect.right - 6 || cardRect.left < trackRect.left - 4;
+          if (isClipped && innerWidth <= 820) {
+            snapToCard(idx);
+            userPausedIdx = -1;
+            playCardAt(idx, true);
+            return;
           }
           if (vid.paused) {
-            pauseAll(card);
-            vid.play().then(() => card.classList.add('is-playing')).catch(() => {});
+            userPausedIdx = -1;
+            playCardAt(idx, true);
           } else {
+            userPausedIdx = idx;
             vid.pause();
             card.classList.remove('is-playing');
           }
@@ -3790,8 +3894,8 @@
 
       const prevBtn = document.getElementById('reelsPrev');
       const nextBtn = document.getElementById('reelsNext');
-      if (prevBtn) prevBtn.addEventListener('click', () => track.scrollBy({ left: -280, behavior: 'smooth' }));
-      if (nextBtn) nextBtn.addEventListener('click', () => track.scrollBy({ left: 280, behavior: 'smooth' }));
+      if (prevBtn) prevBtn.addEventListener('click', () => snapToCard(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => snapToCard(activeIdx + 1));
 
       // Half-screen & Mobile Kid Gallery: Arrow buttons + Mouse Click-and-Drag + Peeking-Card Click!
       const kidGal = document.getElementById('kidGallery');
@@ -4062,6 +4166,11 @@
         `<span class="dlg-set-pill ${t.sets.includes(s) ? '' : 'off'}">${s}</span>`
       ).join('');
       toolDlg.showModal();
+      // Move focus to dialog container so close button never shows a red focus ring on iOS/Desktop
+      requestAnimationFrame(() => {
+        if (document.activeElement && document.activeElement.id === 'dlgClose') document.activeElement.blur();
+        toolDlg.focus({ preventScroll: true });
+      });
     });
     document.getElementById('dlgClose').addEventListener('click', () => toolDlg.close());
     toolDlg.addEventListener('click', e => { if (e.target === toolDlg) toolDlg.close(); });
@@ -4079,10 +4188,12 @@
       { pill:'ขั้นตอน 4 / 4', title:'ใส่ล้อยาง 4 ล้อ แล้วปล่อยวิ่ง!', desc:'ขันสกรูยึดล้อเข้าข้างตัวรถ · ชุดล้อรวมอยู่ในชุด Racer' }
     ];
     const build3dTrack = document.getElementById('build3dTrack');
+    const studio3dStage = document.getElementById('studio3dStage');
     const s3dBadge = document.getElementById('s3dBadge');
     const s3dTitle = document.getElementById('s3dTitle');
     const s3dDesc = document.getElementById('s3dDesc');
     const s3dPlayBtn = document.getElementById('s3dPlayBtn');
+    const s3dSkipBtn = document.getElementById('s3dSkipBtn');
     const s3dDots = [...document.querySelectorAll('.b3d-dot')];
 
     let tl3d = null, stepStarts = [0, 0.04, 0.28, 0.54, 0.78], dotTargets = [0, 0.22, 0.48, 0.72, 1.0];
@@ -4091,6 +4202,36 @@
     let targetScrollProg = 0;
     let autoScrollRaf = 0;
     let autoScrolling = false;
+    let lockedWinW = window.innerWidth;
+    let lockedStageH = 0;
+
+    // Cross-browser instant scroll helper (bypasses CSS html{scroll-behavior:smooth} on iOS WebKit!)
+    function instantScrollY(y) {
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, Math.round(y));
+      root.style.scrollBehavior = prev;
+    }
+
+    // Lock 3D track & sticky stage pixel height on mobile so iOS address bar show/hide NEVER shifts #sets / Preorder / Refills below!
+    function lockMobile3dHeights(force = false) {
+      const w = window.innerWidth;
+      if (!force && w <= 960 && Math.abs(w - lockedWinW) < 2 && lockedStageH > 0) return;
+      lockedWinW = w;
+      const headerH = w <= 820 ? 60 : 66;
+      if (w <= 960 && build3dTrack && studio3dStage) {
+        const stableH = Math.max(520, Math.min(window.innerHeight, screen.availHeight || window.innerHeight));
+        lockedStageH = Math.max(460, stableH - headerH);
+        studio3dStage.style.height = lockedStageH + 'px';
+        build3dTrack.style.height = Math.round(lockedStageH * 2.75) + 'px';
+      } else if (build3dTrack && studio3dStage) {
+        lockedStageH = 0;
+        studio3dStage.style.height = '';
+        build3dTrack.style.height = '';
+      }
+    }
+    lockMobile3dHeights(true);
 
     function updateS3dUI(prog) {
       let idx = 0;
@@ -4108,7 +4249,7 @@
     function getTrackScrollRange() {
       const rect = build3dTrack.getBoundingClientRect();
       const headerH = innerWidth <= 820 ? 60 : 66;
-      const stageH = innerHeight - headerH;
+      const stageH = lockedStageH || (studio3dStage ? studio3dStage.clientHeight : (innerHeight - headerH));
       const startY = window.scrollY + rect.top - headerH;
       const span = Math.max(1, rect.height - stageH);
       return { startY, span };
@@ -4118,6 +4259,7 @@
       if (!autoScrolling) return;
       autoScrolling = false;
       cancelAnimationFrame(autoScrollRaf);
+      document.documentElement.style.scrollBehavior = '';
       s3dPlayBtn.classList.remove('playing');
       s3dPlayBtn.textContent = '▶ เล่นอัตโนมัติ';
     }
@@ -4130,7 +4272,12 @@
       benchHost.style.top = Math.round(build3dCap.offsetTop + build3dCap.offsetHeight + 16) + 'px';
     };
     fitBench();
-    window.addEventListener('resize', fitBench, { passive: true });
+    window.addEventListener('resize', () => {
+      const prevW = lockedWinW;
+      lockMobile3dHeights(false);
+      // Ignore pure iOS address-bar vertical resize to prevent mid-scroll layout jank!
+      if (innerWidth > 960 || Math.abs(window.innerWidth - prevW) >= 2) fitBench();
+    }, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBench);
 
     const three = (window.THREE && window.gsap && window.make3D)
@@ -4156,14 +4303,14 @@
       three.render();
       updateS3dUI(0);
 
-      // ZERO-IDLE-CPU ON-DEMAND 3D RENDER LOOP (stops completely when settled!)
+      // ZERO-IDLE-CPU ON-DEMAND 3D RENDER LOOP (stops completely when settled or offscreen!)
       let raf3d = 0;
       const renderLoop3d = () => {
         raf3d = 0;
-        if (document.hidden) return;
+        if (document.hidden || autoScrolling) return;
         const diff = targetScrollProg - curScrollProg;
         if (Math.abs(diff) > 0.0005) {
-          curScrollProg += diff * 0.16;
+          curScrollProg += diff * 0.18;
           tl3d.progress(curScrollProg);
           three.render();
           updateS3dUI(curScrollProg);
@@ -4177,8 +4324,10 @@
       };
 
       const computeTarget = () => {
+        if (autoScrolling) return;
         const { startY, span } = getTrackScrollRange();
         const next = Math.min(1, Math.max(0, (window.scrollY - startY) / span));
+        // Skip all work when already clamped at 0 or 1 outside #build3d!
         if (Math.abs(next - targetScrollProg) > 0.0002 || Math.abs(next - curScrollProg) > 0.0005) {
           targetScrollProg = next;
           if (!raf3d) raf3d = requestAnimationFrame(renderLoop3d);
@@ -4186,7 +4335,12 @@
       };
 
       window.addEventListener('scroll', computeTarget, { passive: true });
-      window.addEventListener('resize', () => { computeTarget(); three.render(); }, { passive: true });
+      window.addEventListener('resize', () => {
+        if (innerWidth > 960 || Math.abs(window.innerWidth - lockedWinW) >= 2) {
+          computeTarget();
+          three.render();
+        }
+      }, { passive: true });
       computeTarget();
 
       // Clickable Step Dots -> Smooth Scroll Directly to That Assembly Step!
@@ -4198,24 +4352,52 @@
         });
       });
 
-      // Auto-Play Button -> Smoothly Scrolls Down Through Assembly (Like Original Web!)
+      // Instant Skip -> Jump straight to #sets with ZERO fast-forward 3D car motion!
+      if (s3dSkipBtn) {
+        s3dSkipBtn.addEventListener('click', e => {
+          e.preventDefault();
+          stopAutoScroll();
+          if (raf3d) { cancelAnimationFrame(raf3d); raf3d = 0; }
+          const setsEl = document.getElementById('sets');
+          if (!setsEl) return;
+          const headerH = innerWidth <= 820 ? 60 : 66;
+          const targetY = setsEl.getBoundingClientRect().top + window.scrollY - headerH;
+          curScrollProg = 1;
+          targetScrollProg = 1;
+          tl3d.progress(1);
+          three.render();
+          updateS3dUI(1);
+          instantScrollY(targetY);
+        });
+      }
+
+      // Uniform, Steady Auto-Play (Disables CSS scroll-behavior:smooth during playback so iOS speed matches Desktop 1:1!)
       s3dPlayBtn.addEventListener('click', () => {
         if (autoScrolling) { stopAutoScroll(); return; }
+        if (raf3d) { cancelAnimationFrame(raf3d); raf3d = 0; }
         const { startY, span } = getTrackScrollRange();
-        const endY = startY + span;
-        if (window.scrollY < startY - 40 || window.scrollY >= endY - 12) {
-          window.scrollTo(0, startY);
+        let startProg = Math.min(1, Math.max(0, (window.scrollY - startY) / span));
+        if (startProg >= 0.98 || window.scrollY < startY - 40) {
+          startProg = 0;
+          instantScrollY(startY);
         }
-        const fromY = Math.max(startY, window.scrollY);
-        const dur = Math.max(3200, ((endY - fromY) / span) * 9500);
+        const remaining = 1 - startProg;
+        const dur = Math.max(3600, remaining * 11500);
         const t0 = performance.now();
         autoScrolling = true;
+        document.documentElement.style.scrollBehavior = 'auto';
         s3dPlayBtn.classList.add('playing');
         s3dPlayBtn.textContent = '⏸ หยุดชั่วคราว';
         const stepScroll = now => {
           if (!autoScrolling) return;
           const q = Math.min(1, (now - t0) / dur);
-          window.scrollTo(0, fromY + (endY - fromY) * q);
+          const prog = startProg + remaining * q;
+          curScrollProg = prog;
+          targetScrollProg = prog;
+          window.scrollTo(0, Math.round(startY + span * prog));
+          tl3d.progress(prog);
+          three.render();
+          updateS3dUI(prog);
           if (q < 1) autoScrollRaf = requestAnimationFrame(stepScroll);
           else stopAutoScroll();
         };
@@ -4532,8 +4714,13 @@
     const mobSetDiff = document.getElementById('mobSetDiff');
     const setCardsArr = [...setCardsGrid.querySelectorAll('.hk-card')];
     let syncSetLock = false;
+    let syncSetUnlockT = null;
+    let setScrollT = null;
+    let activeMobSet = 'builder';
 
     function updateSetTabsUI(pickId) {
+      if (pickId === activeMobSet) return;
+      activeMobSet = pickId;
       document.querySelectorAll('.quick-chip').forEach(x => x.classList.toggle('active', x.dataset.pick === pickId));
       document.querySelectorAll('[data-mob-pick]').forEach(t => {
         const active = t.dataset.mobPick === pickId;
@@ -4542,16 +4729,18 @@
       });
       setCardsArr.forEach(c => c.classList.toggle('mob-active', c.dataset.card === pickId));
       const hitSet = SETS.find(s => s.id === pickId);
-      if (hitSet && mobSetDiff) mobSetDiff.innerHTML = hitSet.diffHtml;
+      if (hitSet && mobSetDiff) mobSetDiff.innerHTML = '<span>' + hitSet.diffHtml + '</span>';
     }
 
     function scrollSetCardIntoCenter(pickId, behavior = 'smooth') {
       const target = document.getElementById('set-' + pickId);
       if (!target || setCardsGrid.scrollWidth <= setCardsGrid.clientWidth + 4) return;
       const left = target.offsetLeft - (setCardsGrid.clientWidth - target.offsetWidth) / 2;
+      clearTimeout(setScrollT);
+      clearTimeout(syncSetUnlockT);
       syncSetLock = true;
       setCardsGrid.scrollTo({ left: Math.max(0, left), behavior });
-      setTimeout(() => { syncSetLock = false; }, behavior === 'smooth' ? 420 : 40);
+      syncSetUnlockT = setTimeout(() => { syncSetLock = false; }, behavior === 'smooth' ? 680 : 80);
     }
 
     function selectKitFocus(pickId, pulseDesktop = true) {
@@ -4568,10 +4757,9 @@
     }
 
     // Center "Builder" initially on Mobile/Half-Screen without jumping the page!
-    if (innerWidth <= 960) requestAnimationFrame(() => scrollSetCardIntoCenter('builder', 'auto'));
+    if (innerWidth <= 960) requestAnimationFrame(() => scrollSetCardIntoCenter('builder', 'instant'));
 
     // Sync top segmented tabs automatically as user swipes left/right through Set Cards!
-    let setScrollT = null;
     setCardsGrid.addEventListener('scroll', () => {
       if (syncSetLock || innerWidth > 960) return;
       clearTimeout(setScrollT);
@@ -4583,7 +4771,7 @@
           if (d < bestDist) { bestDist = d; bestCard = c; }
         });
         if (bestCard) updateSetTabsUI(bestCard.dataset.card);
-      }, 60);
+      }, 110);
     }, { passive: true });
 
     const setsPrev = document.getElementById('setsPrev');
