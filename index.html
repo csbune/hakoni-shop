@@ -1239,25 +1239,20 @@
     .sets-bar h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; }
     .sets-bar p.sets-sub-inline {
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 10px;
       font-size: 15.5px;
-      line-height: 1.75;
-    }
-    .sets-screw-inline {
+      line-height: 1.45;
       display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      white-space: nowrap;
-      margin-left: 8px;
+      align-items: center;
+      gap: 6px;
     }
-    /* Unscrewed 3D Screw sprite: cardboard disc sits centered nicely on the text baseline with tilted screw rising above */
-    .sets-screw-inline .screw-hint-ic {
-      width: 42px;
-      height: 42px;
+    /* Unscrewed 3D Screw sprite: tan cardboard base sits gently centered on the text line with tilted blue screw rising cleanly above */
+    .sets-bar p.sets-sub-inline .screw-hint-ic {
+      width: 44px;
+      height: 44px;
       object-fit: contain;
-      display: inline-block;
-      vertical-align: bottom;
-      margin: -14px 4px -9px 0;
+      display: block;
+      margin: -8px 0 -4px -5px;
       flex-shrink: 0;
     }
 
@@ -2022,8 +2017,8 @@
 
     .kid-gallery {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
     .kid-gallery-nav {
       display: none;
@@ -2584,9 +2579,8 @@
     @media (max-width: 960px) {
       /* Mobile & Half-Screen Swipeable Horizontal Set Carousel Synced 2-Way with Segmented Tabs! */
       .mob-set-switcher { display: block; margin-bottom: 6px; }
-      .sets-bar p.sets-sub-inline { font-size: 14.5px; line-height: 1.65; }
-      .sets-screw-inline { margin: 8px 0 0; gap: 3px; }
-      .sets-screw-inline .screw-hint-ic { width: 38px; height: 38px; margin: -12px 2px -10px -2px; }
+      .sets-bar p.sets-sub-inline { font-size: 14.5px; margin-top: 8px; }
+      .sets-bar p.sets-sub-inline .screw-hint-ic { width: 40px; height: 40px; margin: -7px 0 -3px -4px; }
       .set-cards-3 {
         display: flex;
         overflow-x: auto;
@@ -3104,7 +3098,7 @@
         <div>
           <span class="eyebrow">Choose your toolkit</span>
           <h2>เลือกชุดที่ใช่สำหรับนักประดิษฐ์บ้านคุณ</h2>
-          <p class="sets-sub-inline">ทุกชุดมีเครื่องมือหลักครบ 4 ชิ้น <span class="sets-screw-inline"><img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true"><span>แตะสกรูที่มุมการ์ดเพื่อดูรายการอุปกรณ์</span></span></p>
+          <p class="sets-sub-inline"><img class="screw-hint-ic" id="screwHintIcon" alt="" aria-hidden="true"><span>แตะที่สกรู เพื่อดูรายการอุปกรณ์</span></p>
         </div>
       </div>
 
@@ -3255,6 +3249,36 @@
 
         <article class="kid-tile">
           <div class="kid-tile-photo">
+            <img src="assets/kid-real-house.jpg" style="object-position:center 38%;" alt="เด็กน้อยมุดออกมาจากบ้านกล่องกระดาษพร้อมระเบียงดอกไม้">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>บ้านกล่องน้อยพร้อมระเบียงดอกไม้</strong>
+            <span>ต่อหลังคา ประตูเปิดปิด และระเบียงจากถาดไข่ เข้าไปมุดเล่นได้จริง</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-elephant.jpg" style="object-position:center 42%;" alt="ช้างน้อยและยีราฟจากกล่องกระดาษที่ยึดด้วยสกรูสีฟ้า">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>ช้างน้อยกับยีราฟจากกล่องลัง</strong>
+            <span>ตัดหู งวง และขาช้างแล้วยึดด้วยสกรู ตั้งยืนเล่นในสวนได้จริง</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-ramp.jpg" style="object-position:center 35%;" alt="เด็กน้อยปล่อยรถของเล่นลงทางลาดกล่องกระดาษยาว">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>ทางลาดสไลเดอร์แข่งรถยาวๆ</strong>
+            <span>ต่อแผ่นกล่องยาวพาดชั้นหนังสือ ปล่อยรถของเล่นวิ่งลงมาได้จริง</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
             <img src="assets/kid-robot.png" alt="เด็กสวมชุดเกราะและหัวหุ่นยนต์ที่ประกอบจากกล่องกระดาษ">
           </div>
           <div class="kid-tile-cap">
@@ -3265,11 +3289,51 @@
 
         <article class="kid-tile">
           <div class="kid-tile-photo">
-            <img src="assets/kid-shop.jpg" alt="ร้านเบเกอรี่จำลองจากกล่องพัสดุพร้อมบานพับและสกรูสีฟ้า">
+            <img src="assets/kid-real-dollhouse.jpg" style="object-position:center 45%;" alt="บ้านตุ๊กตาและคอนโดฟิกเกอร์หลายชั้นจากกล่องกระดาษ">
           </div>
           <div class="kid-tile-cap">
-            <strong>ร้านเบเกอรี่จำลองจากกล่องพัสดุ</strong>
-            <span>ประกอบเคาน์เตอร์ + เตาอบบานพับเปิดปิด · เล่นบทบาทสมมติได้ทั้งวัน</span>
+            <strong>คอนโดฟิกเกอร์และบ้านตุ๊กตา</strong>
+            <span>ต่อห้องเล็กหลายชั้นด้วยสกรูสีฟ้า จัดบ้านให้ตุ๊กตาตัวโปรด</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-group.jpg" style="object-position:center 40%;" alt="เด็กๆ นั่งล้อมวงช่วยกันขันสกรูและระบายสีกล่องกระดาษ">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>ช่วยกันสร้างกับเพื่อนๆ ได้ทั้งกลุ่ม</strong>
+            <span>นั่งล้อมวงช่วยกันขันสกรูและระบายสี ต่อเป็นป้อมปราการร่วมกัน</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-puppet.jpg" style="object-position:center 32%;" alt="เด็กถือหุ่นเชิดกล่องกระดาษที่ยึดข้อต่อแขนขาด้วยสกรู">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>หุ่นเชิดขยับข้อต่อแขนขาได้</strong>
+            <span>ใช้สกรูยึดจุดหมุนแขนและขา ขยับท่าทางเล่นละครหุ่นได้เลย</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-turtle.jpg" style="object-position:center 45%;" alt="เต่ากล่องกระดาษระบายสีเทียนหลากสีสันยึดขาด้วยสกรูสีฟ้า">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>เต่าสีรุ้งระบายสีเทียน</strong>
+            <span>ตัดกระดองเต่า ขันสกรูต่อขาทั้ง 4 แล้วระบายสีตามจินตนาการ</span>
+          </div>
+        </article>
+
+        <article class="kid-tile">
+          <div class="kid-tile-photo">
+            <img src="assets/kid-real-backpack.jpg" style="object-position:center 42%;" alt="เด็กสะพายกระเป๋าเป้ทำมือจากกล่องกระดาษยึดสายด้วยสกรูสีฟ้า">
+          </div>
+          <div class="kid-tile-cap">
+            <strong>กระเป๋าเป้สะพายหลังทำมือ</strong>
+            <span>พับฝากระเป๋า ยึดสายสะพายด้วยสกรู 3 ตัว ใส่ของสะพายได้จริง</span>
           </div>
         </article>
 
@@ -3290,16 +3354,6 @@
           <div class="kid-tile-cap">
             <strong>ดาบอัศวินกล่องลูกฟูก</strong>
             <span>ซ้อนกระดาษหลายชั้นด้วยสกรูยาว แข็งแรงไม่ใช้เทปกาว</span>
-          </div>
-        </article>
-
-        <article class="kid-tile">
-          <div class="kid-tile-photo">
-            <img src="assets/kid-racetrack.jpg" alt="สนามแข่งรถและทางลาดกล่องกระดาษพร้อมรถของเล่นวิ่งลงทางลาด">
-          </div>
-          <div class="kid-tile-cap">
-            <strong>สนามแข่งรถและทางลาดกล่องกระดาษ</strong>
-            <span>ต่อทางลาดหลายชั้น + ตัวยึดมุม 90° · ปล่อยรถวิ่งแข่งกันได้จริง</span>
           </div>
         </article>
       </div>
@@ -4489,7 +4543,7 @@
         id:'starter', code:'S1', name:'Starter', role:'หุ่นยนต์ ของเล่นชิ้นแรก', price:890,
         pcs:'168 ชิ้น', isBest:false,
         diffHtml:'ชุดเครื่องมือหลัก 4 ชิ้น + สกรู 140 + ตัวยึดมุม 24',
-        toy:'assets/toy-robot.jpg', box:'assets/box-starter-crayon.jpg',
+        toy:'assets/toy-robot.jpg', box:'assets/box-starter-crayon.jpg?v=19',
         rows:[
           ['เครื่องมือหลัก', 'ครบ 4 ชิ้น', false, false, true],
           ['สกรูยาว + สั้น', '×140', false, false, false],
@@ -4873,8 +4927,8 @@
           - Unified pure-white studio photography + organic-pebble value bundles
        ======================================================= */
     const REFILLS = [
-      { id:'rf-0', code:'A1', cat:'screw', name:'สกรูสั้น 50 ตัว', desc:'ความยาว 2.0 ซม. สำหรับยึดกระดาษ 1–3 ชั้น', tag:'50 ชิ้น', price:290, imgs:['assets/rf-screw-short.jpg'] },
-      { id:'rf-1', code:'A2', cat:'screw', name:'สกรูยาว 50 ตัว', desc:'ความยาว 2.6 ซม. สำหรับยึดกล่องซ้อนหลายชั้น', tag:'50 ชิ้น', price:290, imgs:['assets/rf-screw-long.jpg'] },
+      { id:'rf-0', code:'A1', cat:'screw', name:'สกรูสั้น 50 ตัว', desc:'ความยาว 2.0 ซม. สำหรับยึดกระดาษ 1–3 ชั้น', tag:'50 ชิ้น', price:290, imgs:['assets/rf-screw-short.jpg?v=19'] },
+      { id:'rf-1', code:'A2', cat:'screw', name:'สกรูยาว 50 ตัว', desc:'ความยาว 2.6 ซม. สำหรับยึดกล่องซ้อนหลายชั้น', tag:'50 ชิ้น', price:290, imgs:['assets/rf-screw-long.jpg?v=19'] },
       { id:'rf-2', code:'A3', cat:'hinge', name:'บานพับ 5 ตัว', desc:'ทำประตู หน้าต่าง ฝาเปิด-ปิดได้จริง', tag:'5 ชิ้น', price:340, imgs:['assets/rf-hinge.jpg'] },
       { id:'rf-3', code:'A4', cat:'corner', name:'ตัวยึดมุม 90° (20 ตัว)', desc:'เสริมมุมฉากให้บ้าน ปราสาท และตัวรถแข็งแรง', tag:'20 ชิ้น', price:290, imgs:['assets/rf-corner.jpg'] },
       { id:'rf-4', code:'A5', cat:'bundle', name:'สกรูคละ 100 ตัว', desc:'สกรูยาว 50 ตัว + สกรูสั้น 50 ตัว คุ้มกว่าซื้อแยก', tag:'100 ชิ้น', save:'−15%', price:490, old:580, imgs:['assets/rf-bundle-screws.jpg'] },
