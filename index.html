@@ -2766,6 +2766,194 @@
       .faq-list summary { font-size: 16px; }
       .faq-list summary .scr { width: 44px; height: 44px; }
     }
+
+    /* =======================================================
+       14. INLINE VISUAL ADMIN COPY EDITOR (/#admin · PW: admin1234)
+           - Invisible for normal visitors; activates ONLY via #admin + auth
+           - Supports click-to-edit text, Enter line breaks, extra spacing,
+             Preview toggle, localStorage auto-save, Copy Diff & Baked HTML Export
+       ======================================================= */
+    [data-cms-key].cms-has-override { white-space: pre-wrap; }
+    body.admin-editing [data-cms-key] {
+      white-space: pre-wrap;
+      outline: 1.5px dashed rgba(30, 167, 225, 0.52);
+      outline-offset: 2px;
+      border-radius: 6px;
+      cursor: text !important;
+      transition: outline-color 0.14s ease, background-color 0.14s ease;
+    }
+    body.admin-editing [data-cms-key]:hover {
+      outline: 2px dashed var(--crayon-sky);
+      background-color: rgba(30, 167, 225, 0.08);
+    }
+    body.admin-editing [data-cms-key]:focus {
+      outline: 2.5px solid var(--vermilion) !important;
+      outline-offset: 3px;
+      background-color: rgba(255, 250, 232, 0.96);
+      color: var(--ink);
+      caret-color: var(--vermilion);
+    }
+    body.admin-editing .why-board [data-cms-key]:focus,
+    body.admin-editing .reel-card [data-cms-key]:focus,
+    body.admin-editing .btn-primary[data-cms-key]:focus,
+    body.admin-editing .btn-ink[data-cms-key]:focus,
+    body.admin-editing .filter-pill.active[data-cms-key]:focus {
+      background-color: rgba(28, 27, 26, 0.88);
+      color: #FFFFFF;
+    }
+    body.admin-editing [data-cms-key].cms-dirty {
+      outline-color: rgba(45, 122, 84, 0.72);
+    }
+    body.admin-bar-open { padding-bottom: 92px; }
+
+    dialog.admin-auth-dlg {
+      width: min(92vw, 390px);
+      padding: 26px 24px 22px;
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      background: #FFFFFF;
+      box-shadow: var(--sh-pop);
+      font-family: var(--body);
+      color: var(--ink);
+      outline: none;
+    }
+    dialog.admin-auth-dlg::backdrop {
+      background: rgba(28, 27, 26, 0.52);
+      backdrop-filter: blur(6px);
+    }
+    .admin-auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      margin-bottom: 10px;
+    }
+    .admin-auth-dlg h3 { font-size: 21px; margin-bottom: 6px; }
+    .admin-auth-dlg p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+    .admin-auth-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper-tint);
+      font-family: var(--body);
+      font-size: 16px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .admin-auth-input:focus { border-color: var(--vermilion); background: #FFFFFF; }
+    .admin-auth-err {
+      min-height: 20px;
+      margin-top: 7px;
+      font-size: 13px;
+      color: var(--vermilion);
+      font-weight: 500;
+    }
+    .admin-auth-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .admin-auth-actions .btn { flex: 1; min-height: 44px; padding: 0 14px; font-size: 14px; }
+
+    .admin-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      transform: translateX(-50%);
+      z-index: 260;
+      width: min(calc(100vw - 20px), 1080px);
+      background: rgba(28, 27, 26, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--display);
+      font-size: 12.5px;
+    }
+    .admin-bar.show { display: flex; }
+    .admin-bar-grp {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .admin-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(229, 77, 46, 0.22);
+      color: #FFB4A2;
+      border: 1px solid rgba(229, 77, 46, 0.45);
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .admin-count {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFF;
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-family: var(--price-font);
+      font-size: 11.5px;
+    }
+    .admin-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+      font-family: var(--display);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .admin-btn:active { transform: scale(0.97); }
+    .admin-btn.is-on { background: var(--crayon-leaf); border-color: #46A374; color: #FFF; }
+    .admin-btn.is-primary { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; font-weight: 600; }
+    .admin-btn.is-danger { color: #FFB4A2; border-color: rgba(229, 77, 46, 0.35); }
+    .admin-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .admin-tip-line {
+      width: 100%;
+      font-family: var(--body);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 820px) {
+      .admin-bar { padding: 9px 10px; border-radius: 18px; }
+      .admin-btn { min-height: 32px; padding: 0 9px; font-size: 12px; }
+      .admin-tip-line { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -2841,8 +3029,8 @@
         <div class="hero-copy">
           <span class="hand-hl hero-kicker">ตัด · พับ · ขันสกรู<span class="hk-dash"> — </span><br class="hk-br">สำหรับนักประดิษฐ์ตัวน้อย</span>
           <h1>
-            เปลี่ยนกล่องพัสดุในบ้าน<br>
-            เป็น<span class="crayon-u">ของเล่นที่ลูกสร้างเอง
+            <span data-cms-key="hero-h1-line1">เปลี่ยนกล่องพัสดุในบ้าน</span><br>
+            <span data-cms-key="hero-h1-prefix">เป็น</span><span class="crayon-u"><span data-cms-key="hero-h1-highlight">ของเล่นที่ลูกสร้างเอง</span>
               <canvas class="crayon-u-canvas" data-crayon-underline width="440" height="26" aria-hidden="true"></canvas>
             </span>
           </h1>
@@ -3143,7 +3331,7 @@
             <div class="preorder-badge-row">
               <span class="hand-hl" style="font-size:19px;color:var(--vermilion);display:inline-flex;align-items:center;gap:6px;">
                 <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 5h14l8 8v14H5V5Z" fill="#C99A66"/><path d="M19 5v8h8" fill="#F4F1EA"/><line x1="19" y1="5" x2="27" y2="13" stroke="#5A391E" stroke-width="1.6" stroke-dasharray="2.5 2"/><circle cx="13.5" cy="20" r="3" fill="#E54D2E"/></svg>
-                รอบพรีออเดอร์ล็อตแรก
+                <span data-cms-key="preorder-badge-title">รอบพรีออเดอร์ล็อตแรก</span>
               </span>
               <span class="preorder-tag">การันตีคืนเงิน 100%</span>
             </div>
@@ -3542,6 +3730,44 @@
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span id="toastMsg">✓ ใส่ตะกร้าแล้ว</span>
     <button type="button" id="toastCartBtn">ดูตะกร้า</button>
+  </div>
+
+  <!-- BAKED-IN COPY OVERRIDES (Exported from /#admin editor — applied automatically for all visitors!) -->
+  <script id="hakoniCmsBuiltIn" type="application/json">{}</script>
+
+  <!-- ADMIN PASSWORD MODAL (Triggered ONLY when URL hash is #admin) -->
+  <dialog class="admin-auth-dlg" id="adminAuthDlg" aria-labelledby="adminAuthTitle">
+    <span class="admin-auth-badge">🔒 HAKONI Copy Admin</span>
+    <h3 id="adminAuthTitle">เข้าสู่โหมดแก้ไขข้อความ</h3>
+    <p>ใส่รหัสผ่านเพื่อคลิกแก้คำ เว้นระยะห่าง หรือกด Enter แบ่งบรรทัดได้ตรงบนหน้าเว็บทันที</p>
+    <form id="adminAuthForm" autocomplete="off">
+      <input type="password" class="admin-auth-input" id="adminPwdInput" placeholder="กรอกรหัสผ่านแอดมิน" required>
+      <div class="admin-auth-err" id="adminAuthErr" role="alert"></div>
+      <div class="admin-auth-actions">
+        <button type="button" class="btn btn-outline" id="adminAuthCancel">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">เข้าสู่โหมดแอดมิน</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- FLOATING ADMIN COPY EDITOR TOOLBAR -->
+  <div class="admin-bar" id="adminBar" role="region" aria-label="แถบเครื่องมือแอดมินแก้ไขข้อความ">
+    <div class="admin-bar-grp">
+      <span class="admin-pill-tag">🛠️ โหมดแอดมิน <span class="admin-count" id="adminChangedCount">0 จุด</span></span>
+      <button type="button" class="admin-btn is-on" id="adminToggleEditBtn" title="สลับระหว่างโหมดแก้ไขกับโหมดดูตัวอย่าง">✏️ โหมดแก้ไข: เปิด</button>
+      <button type="button" class="admin-btn" id="adminInsBrBtn" title="แบ่งบรรทัดใหม่ตรงตำแหน่งเคอร์เซอร์">↵ แบ่งบรรทัด</button>
+      <button type="button" class="admin-btn" id="adminInsSpBtn" title="เพิ่มระยะห่างช่องว่างตรงตำแหน่งเคอร์เซอร์">␣ เว้นวรรคเพิ่ม</button>
+      <button type="button" class="admin-btn" id="adminUndoFieldBtn" disabled title="คืนค่าข้อความเดิมเฉพาะช่องที่เลือก">↶ คืนค่าช่องนี้</button>
+    </div>
+    <div class="admin-bar-grp">
+      <button type="button" class="admin-btn" id="adminCopyBtn" title="คัดลอกรายการคำที่แก้ไขทั้งหมด (วางส่งให้ทีมอัปเดตได้ทันที)">📋 คัดลอกคำที่แก้</button>
+      <button type="button" class="admin-btn is-primary" id="adminExportHtmlBtn" title="ดาวน์โหลดไฟล์ index.html ที่มีคำที่แก้ฝังไว้พร้อมอัปขึ้นเว็บจริง">💾 บันทึก HTML</button>
+      <button type="button" class="admin-btn is-danger" id="adminResetAllBtn" title="ล้างคำที่แก้ไขทั้งหมดกลับเป็นต้นฉบับ">↺ รีเซ็ต</button>
+      <button type="button" class="admin-btn" id="adminExitBtn" title="ออกจากโหมดแอดมิน">✕ ออก</button>
+    </div>
+    <div class="admin-tip-line">
+      <span id="adminActiveHint">คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ · กด <strong>Enter</strong> เพื่อแบ่งบรรทัด · กด <strong>Spacebar</strong> เพื่อเว้นวรรคเพิ่ม (บันทึกอัตโนมัติในเครื่องนี้)</span>
+    </div>
   </div>
 
   <!-- THREE.JS + GSAP + HAKONI 3D ENGINES -->
@@ -4865,7 +5091,11 @@
       });
       setCardsArr.forEach(c => c.classList.toggle('mob-active', c.dataset.card === pickId));
       const hitSet = SETS.find(s => s.id === pickId);
-      if (hitSet && mobSetDiff) mobSetDiff.innerHTML = '<span>' + hitSet.diffHtml + '</span>';
+      if (hitSet && mobSetDiff) {
+        const sp = mobSetDiff.querySelector('span');
+        if (sp) sp.innerHTML = hitSet.diffHtml;
+        else mobSetDiff.innerHTML = '<span>' + hitSet.diffHtml + '</span>';
+      }
     }
 
     function syncTabsToScrollLive() {
@@ -5166,6 +5396,527 @@
     });
 
     renderCart();
+
+    /* =======================================================
+       8. INLINE VISUAL ADMIN COPY EDITOR (/#admin · PW: admin1234)
+          - Type /#admin (or #admin) after URL -> enter admin1234
+          - Click any copy on page -> edit text, insert extra spaces, press Enter for line breaks
+          - Auto-saves in localStorage, syncs dynamic cards/steps, copies diff or exports self-contained HTML!
+       ======================================================= */
+    (function initAdminCopyEditor() {
+      const ADMIN_PASS = 'admin1234';
+      const STORAGE_KEY = 'hakoni_cms_overrides_v1';
+      const AUTH_KEY = 'hakoni_admin_auth_v1';
+
+      const authDlg = document.getElementById('adminAuthDlg');
+      const authForm = document.getElementById('adminAuthForm');
+      const pwdInput = document.getElementById('adminPwdInput');
+      const authErr = document.getElementById('adminAuthErr');
+      const authCancel = document.getElementById('adminAuthCancel');
+      const adminBar = document.getElementById('adminBar');
+      const countEl = document.getElementById('adminChangedCount');
+      const toggleEditBtn = document.getElementById('adminToggleEditBtn');
+      const insBrBtn = document.getElementById('adminInsBrBtn');
+      const insSpBtn = document.getElementById('adminInsSpBtn');
+      const undoFieldBtn = document.getElementById('adminUndoFieldBtn');
+      const copyBtn = document.getElementById('adminCopyBtn');
+      const exportHtmlBtn = document.getElementById('adminExportHtmlBtn');
+      const resetAllBtn = document.getElementById('adminResetAllBtn');
+      const exitBtn = document.getElementById('adminExitBtn');
+      const activeHint = document.getElementById('adminActiveHint');
+
+      let isAdmin = false;
+      let isEditing = false;
+      let activeEditable = null;
+
+      // 1) Read baked-in overrides (published HTML) + local browser overrides
+      let builtInOverrides = {};
+      try {
+        const raw = document.getElementById('hakoniCmsBuiltIn');
+        if (raw && raw.textContent.trim()) builtInOverrides = JSON.parse(raw.textContent.trim());
+      } catch (_) {}
+
+      let localOverrides = {};
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) localOverrides = JSON.parse(saved);
+      } catch (_) {}
+
+      const overrides = Object.assign({}, builtInOverrides, localOverrides);
+
+      function saveOverrides() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (_) {}
+        updateAdminCounter();
+      }
+
+      // 2) Register all clean text-editable slots across the entire page with stable keys
+      const SELECTORS = [
+        '.top-strip strong', '.top-strip a',
+        '.brand-txt strong', '.brand-txt small',
+        '.nav-main a', '.nav-cta-desktop',
+        '.hero-kicker', '.hero-lead', '.hero-actions a', '.hero-trust > span',
+        '.sage-pill', '.sage-copy h2', '.sage-copy p', '.sage-video-pill',
+        '.reels-notch h2', '.reels-notch p',
+        '.reel-tag', '.reel-scrim-bot strong', '.reel-scrim-bot span',
+        '#grow .eyebrow', '#grow .sec-head h2', '#grow .sec-head p',
+        '.grow-pill', '.grow-card h3', '.grow-card p', '.cite-toggle summary', '.cite-toggle li',
+        '#tools .eyebrow', '#tools .sec-head h2', '#tools .sec-head p',
+        '.tool-float-item h3', '.tool-float-item p',
+        '#s3dBadge', '#s3dTitle', '#s3dDesc', '.b3d-hint', '#s3dPlayBtn', '#s3dSkipBtn',
+        '#sets .eyebrow', '#sets .sets-bar h2', '#sets .sets-sub-inline span',
+        '.mob-set-tab .mst-name', '.mob-set-tab .mst-price', '#mobSetDiff span',
+        '.pcs-tag', '.best-stamp', '.card-role', '.card-name', '.card-ship',
+        '.spec-rows li > span', '.spec-rows li > strong',
+        '.kit-back-head h4', '.kit-back-head small', '.kit-row-name',
+        '.hk-card .card-buy .btn', '.sets-mob-nav > span',
+        '.preorder-tag', '.preorder-ticket h3', '.preorder-ticket > div:first-child > p',
+        '.preorder-book-card span', '.preorder-book-card h4', '.preorder-book-card p',
+        '.refill-top h2', '.refill-top p', '#rfFilters .filter-pill',
+        '.rf-pill', '.rf-card h3', '.rf-card p', '.rf-price-line .free', '.rf-card .card-buy .btn', '.refills-mob-nav > span',
+        '#community .eyebrow', '#community .sec-head h2', '#community .sec-head p',
+        '.proj3d-card h3', '.proj3d-card p',
+        '.kid-hub-head h3', '.kid-hub-head p',
+        '.kid-tile-cap strong', '.kid-tile-cap span',
+        '.rev-card p', '.rev-who strong', '.rev-who span',
+        '.why-title', '.why-loop p',
+        '#faq .eyebrow', '#faq .sec-head h2',
+        '.faq-list summary > span', '.faq-ans',
+        '.closing-card h2', '.closing-card p', '.closing-btns a',
+        '.site-footer p', '.site-footer h4', '.site-footer li', '.ft-bottom span'
+      ];
+
+      const keyMap = new Map();
+      const editableEls = [];
+
+      function registerEl(el, forcedKey) {
+        if (!el || el.closest('#adminBar, #adminAuthDlg, #cartDrawer, #toolDlg, #toast')) return;
+        if (el.dataset.cmsKey && keyMap.has(el.dataset.cmsKey)) return;
+        // Skip elements that wrap interactive/media children like svg, canvas, video, img, button
+        if (!forcedKey && el.querySelector('svg, canvas, video, img, button, input')) return;
+        const key = forcedKey || el.dataset.cmsKey || ('cms-' + editableEls.length);
+        // Strip raw HTML-source indentation so white-space:pre-wrap never shows phantom indent spaces before user edits!
+        const cleanDefault = el.innerHTML.replace(/^\s+|\s+$/g, '').replace(/\r?\n\s+/g, ' ');
+        el.innerHTML = cleanDefault;
+        el.dataset.cmsKey = key;
+        el.dataset.cmsDefault = cleanDefault;
+        keyMap.set(key, el);
+        editableEls.push(el);
+      }
+
+      // First register explicitly keyed elements (Hero H1 spans, Preorder badge, etc.)
+      document.querySelectorAll('[data-cms-key]').forEach(el => registerEl(el, el.dataset.cmsKey));
+
+      // Then register all text slots in deterministic document order
+      let autoIdx = 0;
+      document.querySelectorAll(SELECTORS.join(',')).forEach(el => {
+        if (el.dataset.cmsKey) return;
+        // Special stable keys for dynamic areas
+        if (el.closest('#mobSetDiff')) {
+          registerEl(el, 'set-diff-live');
+          return;
+        }
+        const toolBtn = el.closest('.tool-float-item');
+        if (toolBtn) {
+          const ti = toolBtn.dataset.ti;
+          const isH3 = el.tagName === 'H3';
+          const twinIndex = [...flowTrack.querySelectorAll(`.tool-float-item[data-ti="${ti}"]`)].indexOf(toolBtn);
+          const key = `tool-${ti}-${isH3 ? 'name' : 'short'}` + (twinIndex > 0 ? '-clone' : '');
+          registerEl(el, key);
+          return;
+        }
+        if (el.id === 's3dBadge' || el.id === 's3dTitle' || el.id === 's3dDesc') {
+          registerEl(el, 's3d-live-' + el.id);
+          return;
+        }
+        registerEl(el, 'copy-' + (++autoIdx));
+      });
+
+      // Normalize editable HTML cleanly: preserve explicit <br> and extra consecutive spaces (&nbsp;) while stripping pasted junk
+      function sanitizeEditableHtml(el) {
+        const clone = el.cloneNode(true);
+        // Convert block divs/p inserted by some mobile browsers into clean <br>
+        clone.querySelectorAll('div, p').forEach(blk => {
+          const br = document.createElement('br');
+          blk.parentNode.insertBefore(br, blk);
+          while (blk.firstChild) blk.parentNode.insertBefore(blk.firstChild, blk);
+          blk.remove();
+        });
+        let html = clone.innerHTML
+          .replace(/(<br\s*\/?>)\s*$/i, '')
+          .replace(/  /g, ' &nbsp;');
+        return html;
+      }
+
+      // Apply saved overrides to static + dynamic slots
+      function applyAllOverrides() {
+        // 1) Dynamic SETS diff overrides
+        SETS.forEach(s => {
+          const k = 'set-diff-' + s.id;
+          if (typeof overrides[k] === 'string') s.diffHtml = overrides[k];
+        });
+        const curSet = SETS.find(s => s.id === activeMobSet) || SETS[1];
+        const mobDiffSpan = document.querySelector('#mobSetDiff span');
+        if (mobDiffSpan && curSet) {
+          mobDiffSpan.innerHTML = curSet.diffHtml;
+          mobDiffSpan.classList.toggle('cms-has-override', typeof overrides['set-diff-' + curSet.id] === 'string');
+          mobDiffSpan.classList.toggle('cms-dirty', typeof overrides['set-diff-' + curSet.id] === 'string');
+        }
+
+        // 2) Dynamic 3D step caption overrides
+        S3D_META.forEach((m, idx) => {
+          if (typeof overrides[`s3d-${idx}-pill`] === 'string') m.pill = overrides[`s3d-${idx}-pill`];
+          if (typeof overrides[`s3d-${idx}-title`] === 'string') m.title = overrides[`s3d-${idx}-title`];
+          if (typeof overrides[`s3d-${idx}-desc`] === 'string') m.desc = overrides[`s3d-${idx}-desc`];
+        });
+        const stepNow = Math.max(0, curStepIdx);
+        if (S3D_META[stepNow]) {
+          s3dBadge.innerHTML = S3D_META[stepNow].pill;
+          s3dTitle.innerHTML = S3D_META[stepNow].title;
+          s3dDesc.innerHTML = S3D_META[stepNow].desc;
+        }
+
+        // 3) Dynamic TOOLS overrides (sync both marquee copies + modal data!)
+        TOOLS.forEach((t, ti) => {
+          if (typeof overrides[`tool-${ti}-name`] === 'string') {
+            t.name = overrides[`tool-${ti}-name`].replace(/<[^>]+>/g, '');
+            flowTrack.querySelectorAll(`.tool-float-item[data-ti="${ti}"] h3`).forEach(h => {
+              h.innerHTML = overrides[`tool-${ti}-name`];
+              h.classList.add('cms-has-override', 'cms-dirty');
+            });
+          }
+          if (typeof overrides[`tool-${ti}-short`] === 'string') {
+            t.short = overrides[`tool-${ti}-short`];
+            flowTrack.querySelectorAll(`.tool-float-item[data-ti="${ti}"] p`).forEach(p => {
+              p.innerHTML = overrides[`tool-${ti}-short`];
+              p.classList.add('cms-has-override', 'cms-dirty');
+            });
+          }
+        });
+
+        // 4) Standard registered elements
+        editableEls.forEach(el => {
+          const k = el.dataset.cmsKey;
+          if (!k || k === 'set-diff-live' || k.startsWith('s3d-live-') || k.startsWith('tool-')) return;
+          if (typeof overrides[k] === 'string') {
+            el.innerHTML = overrides[k];
+            el.classList.add('cms-has-override', 'cms-dirty');
+          } else {
+            el.classList.remove('cms-has-override', 'cms-dirty');
+          }
+        });
+        updateAdminCounter();
+      }
+
+      function getEffectiveKeyForEl(el) {
+        if (!el || !el.dataset.cmsKey) return null;
+        const k = el.dataset.cmsKey;
+        if (k === 'set-diff-live') return 'set-diff-' + activeMobSet;
+        if (k === 's3d-live-s3dBadge') return `s3d-${Math.max(0, curStepIdx)}-pill`;
+        if (k === 's3d-live-s3dTitle') return `s3d-${Math.max(0, curStepIdx)}-title`;
+        if (k === 's3d-live-s3dDesc') return `s3d-${Math.max(0, curStepIdx)}-desc`;
+        if (k.endsWith('-clone')) return k.replace(/-clone$/, '');
+        return k;
+      }
+
+      function persistElEdit(el) {
+        const effKey = getEffectiveKeyForEl(el);
+        if (!effKey) return;
+        const val = sanitizeEditableHtml(el);
+        const def = el.dataset.cmsDefault;
+        if (effKey.startsWith('set-diff-')) {
+          const setId = effKey.replace('set-diff-', '');
+          const hit = SETS.find(s => s.id === setId);
+          if (hit) hit.diffHtml = val;
+          overrides[effKey] = val;
+        } else if (effKey.startsWith('s3d-')) {
+          const parts = effKey.split('-');
+          const idx = Number(parts[1]), field = parts[2];
+          if (S3D_META[idx]) S3D_META[idx][field] = val;
+          overrides[effKey] = val;
+        } else if (effKey.startsWith('tool-')) {
+          const [, tiStr, field] = effKey.split('-');
+          const ti = Number(tiStr);
+          overrides[effKey] = val;
+          if (TOOLS[ti]) {
+            if (field === 'name') TOOLS[ti].name = val.replace(/<[^>]+>/g, '');
+            else TOOLS[ti].short = val;
+          }
+          // Mirror edit to marquee twin copy!
+          flowTrack.querySelectorAll(`.tool-float-item[data-ti="${ti}"] ${field === 'name' ? 'h3' : 'p'}`).forEach(node => {
+            if (node !== el) node.innerHTML = val;
+            node.classList.add('cms-has-override', 'cms-dirty');
+          });
+        } else {
+          if (val === def) {
+            delete overrides[effKey];
+            el.classList.remove('cms-has-override', 'cms-dirty');
+          } else {
+            overrides[effKey] = val;
+            el.classList.add('cms-has-override', 'cms-dirty');
+          }
+        }
+        saveOverrides();
+      }
+
+      function updateAdminCounter() {
+        const n = Object.keys(overrides).length;
+        if (countEl) countEl.textContent = n + ' จุด';
+      }
+
+      // Insert HTML node cleanly at current caret inside contenteditable (works on Enter & toolbar buttons!)
+      function insertHtmlAtCaret(htmlStr) {
+        if (!activeEditable || !isEditing) {
+          showToast('คลิกเลือกช่องข้อความที่ต้องการแก้ก่อนครับ');
+          return;
+        }
+        activeEditable.focus();
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        if (!activeEditable.contains(range.commonAncestorContainer)) return;
+        range.deleteContents();
+        if (htmlStr === '<br>') {
+          const br = document.createElement('br');
+          range.insertNode(br);
+          // Ensure caret visually drops to the new line immediately when pressing Enter at the very end of a field
+          if (!br.nextSibling || (br.nextSibling.nodeType === 3 && br.nextSibling.textContent === '')) {
+            const sentinel = document.createElement('br');
+            br.after(sentinel);
+          }
+          const nextRange = document.createRange();
+          nextRange.setStartAfter(br);
+          nextRange.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(nextRange);
+        } else {
+          const frag = range.createContextualFragment(htmlStr);
+          const lastNode = frag.lastChild;
+          range.insertNode(frag);
+          if (lastNode) {
+            const nextRange = document.createRange();
+            nextRange.setStartAfter(lastNode);
+            nextRange.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(nextRange);
+          }
+        }
+        persistElEdit(activeEditable);
+      }
+
+      function setEditMode(on) {
+        isEditing = on && isAdmin;
+        document.body.classList.toggle('admin-editing', isEditing);
+        editableEls.forEach(el => {
+          if (isEditing) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+          } else {
+            el.removeAttribute('contenteditable');
+            el.removeAttribute('spellcheck');
+          }
+        });
+        toggleEditBtn.classList.toggle('is-on', isEditing);
+        toggleEditBtn.textContent = isEditing ? '✏️ โหมดแก้ไข: เปิด' : '👁 โหมดดูตัวอย่าง';
+        if (!isEditing) {
+          activeEditable = null;
+          undoFieldBtn.disabled = true;
+          activeHint.innerHTML = 'กำลังดูตัวอย่างแบบลูกค้าจริง · กด <strong>👁 โหมดดูตัวอย่าง</strong> อีกครั้งเพื่อกลับไปแก้ไขข้อความ';
+        } else {
+          activeHint.innerHTML = 'คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ · กด <strong>Enter</strong> แบ่งบรรทัด · กด <strong>Spacebar</strong> เว้นวรรคเพิ่ม';
+        }
+      }
+
+      function enterAdminMode() {
+        isAdmin = true;
+        sessionStorage.setItem(AUTH_KEY, '1');
+        document.body.classList.add('admin-bar-open');
+        adminBar.classList.add('show');
+        setEditMode(true);
+        updateAdminCounter();
+        showToast('✓ เข้าสู่โหมดแอดมินแล้ว คลิกแก้ข้อความได้เลย');
+      }
+
+      function exitAdminMode() {
+        isAdmin = false;
+        setEditMode(false);
+        sessionStorage.removeItem(AUTH_KEY);
+        document.body.classList.remove('admin-bar-open');
+        adminBar.classList.remove('show');
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        showToast('ออกจากโหมดแอดมินแล้ว');
+      }
+
+      function checkAdminTrigger() {
+        const isHashAdmin = /^#\/?admin$/i.test(window.location.hash) || new URLSearchParams(window.location.search).get('admin') === '1';
+        if (!isHashAdmin) return;
+        if (sessionStorage.getItem(AUTH_KEY) === '1') {
+          if (!isAdmin) enterAdminMode();
+        } else if (!authDlg.open) {
+          authErr.textContent = '';
+          pwdInput.value = '';
+          authDlg.showModal();
+          setTimeout(() => pwdInput.focus(), 60);
+        }
+      }
+
+      // Intercept clicks inside editable text while editing so links/buttons/accordions/videos don't jump!
+      document.addEventListener('click', e => {
+        if (!isEditing) return;
+        if (e.target.closest('#adminBar, #adminAuthDlg')) return;
+        const ed = e.target.closest('[data-cms-key]');
+        if (ed) {
+          e.preventDefault();
+          e.stopPropagation();
+          ed.focus();
+        }
+      }, true);
+
+      // Attach editing handlers to all registered editable elements
+      editableEls.forEach(el => {
+        el.addEventListener('focus', () => {
+          if (!isEditing) return;
+          activeEditable = el;
+          undoFieldBtn.disabled = false;
+          const effKey = getEffectiveKeyForEl(el);
+          activeHint.innerHTML = `กำลังแก้ช่อง <strong>${effKey}</strong> · กด <strong>Enter</strong> แบ่งบรรทัด · กด <strong>Spacebar</strong> หรือปุ่มด้านบนเพื่อเว้นวรรคเพิ่ม`;
+        });
+        el.addEventListener('keydown', e => {
+          if (!isEditing) return;
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            // Insert clean <br> (plus trailing zero-width break if at end so caret moves to new line immediately!)
+            insertHtmlAtCaret('<br>');
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            el.blur();
+          }
+        });
+        el.addEventListener('paste', e => {
+          if (!isEditing) return;
+          e.preventDefault();
+          const txt = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+          const safe = txt
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/\r?\n/g, '<br>')
+            .replace(/  /g, ' &nbsp;');
+          insertHtmlAtCaret(safe);
+        });
+        el.addEventListener('input', () => {
+          if (!isEditing) return;
+          persistElEdit(el);
+        });
+      });
+
+      // Keep cursor inside focused editable field when clicking toolbar helper buttons!
+      [insBrBtn, insSpBtn, undoFieldBtn].forEach(btn => {
+        btn.addEventListener('mousedown', e => e.preventDefault());
+      });
+      insBrBtn.addEventListener('click', () => insertHtmlAtCaret('<br>'));
+      insSpBtn.addEventListener('click', () => insertHtmlAtCaret('&nbsp;&nbsp;'));
+      undoFieldBtn.addEventListener('click', () => {
+        if (!activeEditable) return;
+        const effKey = getEffectiveKeyForEl(activeEditable);
+        delete overrides[effKey];
+        activeEditable.innerHTML = activeEditable.dataset.cmsDefault;
+        activeEditable.classList.remove('cms-has-override', 'cms-dirty');
+        if (effKey.startsWith('tool-')) {
+          const [, tiStr, field] = effKey.split('-');
+          flowTrack.querySelectorAll(`.tool-float-item[data-ti="${tiStr}"] ${field === 'name' ? 'h3' : 'p'}`).forEach(n => {
+            n.innerHTML = activeEditable.dataset.cmsDefault;
+            n.classList.remove('cms-has-override', 'cms-dirty');
+          });
+        }
+        saveOverrides();
+        showToast('↶ คืนค่าข้อความเดิมของช่องนี้แล้ว');
+      });
+
+      toggleEditBtn.addEventListener('click', () => setEditMode(!isEditing));
+
+      // Copy human-readable + JSON summary of all modified texts
+      copyBtn.addEventListener('click', () => {
+        const keys = Object.keys(overrides);
+        if (!keys.length) { showToast('ยังไม่มีข้อความที่แก้ไขครับ'); return; }
+        const lines = keys.map(k => {
+          const el = keyMap.get(k);
+          const oldTxt = el ? el.dataset.cmsDefault.replace(/<br\s*\/?>/gi, ' / ').replace(/&nbsp;/g, ' ') : '';
+          const newTxt = String(overrides[k]).replace(/<br\s*\/?>/gi, ' / ').replace(/&nbsp;/g, ' ');
+          return `- [${k}]\n  เดิม: ${oldTxt}\n  ใหม่: ${newTxt}`;
+        });
+        const payload = `=== HAKONI COPY EDITS (${keys.length} จุด) ===\n${lines.join('\n')}\n\nJSON:\n${JSON.stringify(overrides, null, 2)}`;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(payload).then(() => showToast(`✓ คัดลอกคำที่แก้ทั้ง ${keys.length} จุดแล้ว`)).catch(() => {});
+        }
+      });
+
+      // Download self-contained index.html with all edited copy baked right into #hakoniCmsBuiltIn!
+      exportHtmlBtn.addEventListener('click', () => {
+        fetch(window.location.href.split('#')[0], { cache: 'no-store' })
+          .then(r => r.text())
+          .then(src => {
+            const safeJson = JSON.stringify(overrides, null, 2).replace(/<\/script/gi, '<\\/script');
+            const baked = src.replace(
+              /(<script id="hakoniCmsBuiltIn" type="application\/json">)[\s\S]*?(<\/script>)/,
+              `$1\n${safeJson}\n  $2`
+            );
+            const blob = new Blob([baked], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('✓ ดาวน์โหลด index.html ที่บันทึกคำใหม่แล้ว');
+          })
+          .catch(() => showToast('ไม่สามารถสร้างไฟล์ได้ กรุณาใช้ปุ่มคัดลอกคำที่แก้แทน'));
+      });
+
+      resetAllBtn.addEventListener('click', () => {
+        if (!Object.keys(overrides).length) { showToast('ไม่มีการแก้ไขให้รีเซ็ตครับ'); return; }
+        if (!confirm('ต้องการล้างข้อความที่แก้ไขทั้งหมดกลับเป็นต้นฉบับใช่ไหม?')) return;
+        Object.keys(overrides).forEach(k => delete overrides[k]);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        editableEls.forEach(el => {
+          el.innerHTML = el.dataset.cmsDefault;
+          el.classList.remove('cms-has-override', 'cms-dirty');
+        });
+        updateAdminCounter();
+        showToast('↺ รีเซ็ตข้อความทั้งหมดกลับเป็นต้นฉบับแล้ว');
+      });
+
+      exitBtn.addEventListener('click', exitAdminMode);
+
+      // Password Modal Form
+      authForm.addEventListener('submit', e => {
+        e.preventDefault();
+        if (pwdInput.value.trim() === ADMIN_PASS) {
+          authDlg.close();
+          enterAdminMode();
+        } else {
+          authErr.textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่ครับ';
+          pwdInput.select();
+        }
+      });
+      authCancel.addEventListener('click', () => {
+        authDlg.close();
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+      authDlg.addEventListener('cancel', () => {
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+
+      // Apply any saved/baked overrides immediately on load, then check #admin trigger
+      applyAllOverrides();
+      window.addEventListener('hashchange', checkAdminTrigger);
+      checkAdminTrigger();
+    })();
   })();
   </script>
 </body>
