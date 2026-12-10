@@ -2776,12 +2776,37 @@
     [data-cms-key].cms-has-override { white-space: pre-wrap; }
     body.admin-editing [data-cms-key] {
       white-space: pre-wrap;
+      pointer-events: auto !important;
       outline: 1.5px dashed rgba(30, 167, 225, 0.52);
       outline-offset: 2px;
       border-radius: 6px;
       cursor: text !important;
       transition: outline-color 0.14s ease, background-color 0.14s ease;
     }
+    body.admin-editing .build3d-cap,
+    body.admin-editing .build3d-bar,
+    body.admin-editing .reel-scrim-bot,
+    body.admin-editing .kid-tile-cap {
+      pointer-events: auto !important;
+      z-index: 30;
+    }
+    .admin-select {
+      height: 34px;
+      max-width: 175px;
+      padding: 0 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      font-family: var(--display);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .admin-select:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+    .admin-select:disabled { opacity: 0.42; cursor: not-allowed; }
+    .admin-select option { background: #1C1B1A; color: #FFFFFF; }
     body.admin-editing [data-cms-key]:hover {
       outline: 2px dashed var(--crayon-sky);
       background-color: rgba(30, 167, 225, 0.08);
@@ -3837,6 +3862,14 @@
       <button type="button" class="admin-btn is-on" id="adminToggleEditBtn" title="สลับระหว่างโหมดแก้ไขกับโหมดดูตัวอย่าง">✏️ โหมดแก้ไข: เปิด</button>
       <button type="button" class="admin-btn" id="adminInsBrBtn" title="แบ่งบรรทัดใหม่ตรงตำแหน่งเคอร์เซอร์">↵ แบ่งบรรทัด</button>
       <button type="button" class="admin-btn" id="adminInsSpBtn" title="เพิ่มระยะห่างช่องว่างตรงตำแหน่งเคอร์เซอร์">␣ เว้นวรรคเพิ่ม</button>
+      <select class="admin-select" id="adminFontSelect" disabled title="เปลี่ยนฟอนต์ของช่องข้อความที่เลือก" aria-label="เลือกฟอนต์">
+        <option value="">🔤 ฟอนต์: ค่าเริ่มต้น</option>
+        <option value="display">Prompt (หัวข้อ)</option>
+        <option value="body">IBM Plex (อ่านสบาย)</option>
+        <option value="hand-hl">FC Palette (ลายมือใหญ่)</option>
+        <option value="hand-note">iannnnnDVD (ลายมือโน้ต)</option>
+        <option value="price">DM Sans (ตัวเลข/อังกฤษ)</option>
+      </select>
       <button type="button" class="admin-btn" id="adminUndoFieldBtn" disabled title="คืนค่าข้อความเดิมเฉพาะช่องที่เลือก">↶ คืนค่าช่องนี้</button>
     </div>
     <div class="admin-bar-grp">
@@ -4671,9 +4704,10 @@
       if (idx === curStepIdx) return;
       curStepIdx = idx;
       s3dDots.forEach((b, i) => b.classList.toggle('active', i === idx));
-      s3dBadge.textContent = S3D_META[idx].pill;
-      s3dTitle.textContent = S3D_META[idx].title;
-      s3dDesc.textContent = S3D_META[idx].desc;
+      s3dBadge.innerHTML = S3D_META[idx].pill;
+      s3dTitle.innerHTML = S3D_META[idx].title;
+      s3dDesc.innerHTML = S3D_META[idx].desc;
+      if (typeof window.__hakoniSyncS3dFonts === 'function') window.__hakoniSyncS3dFonts(idx);
     }
 
     function getTrackScrollRange() {
@@ -5514,7 +5548,34 @@
       const toggleEditBtn = document.getElementById('adminToggleEditBtn');
       const insBrBtn = document.getElementById('adminInsBrBtn');
       const insSpBtn = document.getElementById('adminInsSpBtn');
+      const fontSelect = document.getElementById('adminFontSelect');
       const undoFieldBtn = document.getElementById('adminUndoFieldBtn');
+
+      const CMS_FONT_MAP = {
+        'display': 'var(--display)',
+        'body': 'var(--body)',
+        'hand-hl': 'var(--hand-hl)',
+        'hand-note': 'var(--hand-note)',
+        'price': 'var(--price-font)'
+      };
+      const CMS_FONT_LABEL = {
+        '': 'ค่าเริ่มต้น',
+        'display': 'Prompt',
+        'body': 'IBM Plex',
+        'hand-hl': 'FC Palette',
+        'hand-note': 'iannnnnDVD',
+        'price': 'DM Sans'
+      };
+      function applyFontToEl(el, fontKey) {
+        if (!el) return;
+        const cssVal = CMS_FONT_MAP[fontKey] || '';
+        el.style.fontFamily = cssVal;
+      }
+      window.__hakoniSyncS3dFonts = (idx) => {
+        applyFontToEl(s3dBadge, overrides[`font::s3d-${idx}-pill`] || '');
+        applyFontToEl(s3dTitle, overrides[`font::s3d-${idx}-title`] || '');
+        applyFontToEl(s3dDesc, overrides[`font::s3d-${idx}-desc`] || '');
+      };
       const copyBtn = document.getElementById('adminCopyBtn');
       const exportHtmlBtn = document.getElementById('adminExportHtmlBtn');
       const resetAllBtn = document.getElementById('adminResetAllBtn');
@@ -5689,17 +5750,22 @@
           }
         });
 
-        // 4) Standard registered elements
+        // 4) Standard registered elements + Font overrides
         editableEls.forEach(el => {
           const k = el.dataset.cmsKey;
-          if (!k || k === 'set-diff-live' || k.startsWith('s3d-live-') || k.startsWith('tool-')) return;
+          if (!k) return;
+          const effK = getEffectiveKeyForEl(el);
+          applyFontToEl(el, overrides['font::' + effK] || '');
+          if (k === 'set-diff-live' || k.startsWith('s3d-live-') || k.startsWith('tool-')) return;
           if (typeof overrides[k] === 'string') {
             el.innerHTML = overrides[k];
             el.classList.add('cms-has-override', 'cms-dirty');
           } else {
             el.classList.remove('cms-has-override', 'cms-dirty');
           }
+          if (overrides['font::' + effK]) el.classList.add('cms-dirty');
         });
+        window.__hakoniSyncS3dFonts(stepNow);
         updateAdminCounter();
       }
 
@@ -5816,6 +5882,8 @@
         if (!isEditing) {
           activeEditable = null;
           undoFieldBtn.disabled = true;
+          fontSelect.disabled = true;
+          fontSelect.value = '';
           activeHint.innerHTML = 'กำลังดูตัวอย่างแบบลูกค้าจริง · กด <strong>👁 โหมดดูตัวอย่าง</strong> อีกครั้งเพื่อกลับไปแก้ไขข้อความ';
         } else {
           activeHint.innerHTML = 'คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ · กด <strong>Enter</strong> แบ่งบรรทัด · กด <strong>Spacebar</strong> เว้นวรรคเพิ่ม';
@@ -5876,7 +5944,9 @@
           activeEditable = el;
           undoFieldBtn.disabled = false;
           const effKey = getEffectiveKeyForEl(el);
-          activeHint.innerHTML = `กำลังแก้ช่อง <strong>${effKey}</strong> · กด <strong>Enter</strong> แบ่งบรรทัด · กด <strong>Spacebar</strong> หรือปุ่มด้านบนเพื่อเว้นวรรคเพิ่ม`;
+          fontSelect.disabled = false;
+          fontSelect.value = overrides['font::' + effKey] || '';
+          activeHint.innerHTML = `กำลังแก้ช่อง <strong>${effKey}</strong> · กด <strong>Enter</strong> แบ่งบรรทัด · เปลี่ยนฟอนต์จากเมนู <strong>🔤 ฟอนต์</strong>`;
         });
         el.addEventListener('keydown', e => {
           if (!isEditing) return;
@@ -5911,21 +5981,47 @@
       });
       insBrBtn.addEventListener('click', () => insertHtmlAtCaret('<br>'));
       insSpBtn.addEventListener('click', () => insertHtmlAtCaret('&nbsp;&nbsp;'));
+      fontSelect.addEventListener('change', () => {
+        if (!activeEditable || !isEditing) return;
+        const effKey = getEffectiveKeyForEl(activeEditable);
+        const val = fontSelect.value;
+        const fKey = 'font::' + effKey;
+        if (val) {
+          overrides[fKey] = val;
+          activeEditable.classList.add('cms-dirty');
+        } else {
+          delete overrides[fKey];
+          if (typeof overrides[effKey] !== 'string') activeEditable.classList.remove('cms-dirty');
+        }
+        applyFontToEl(activeEditable, val);
+        if (effKey.startsWith('tool-')) {
+          const [, tiStr, field] = effKey.split('-');
+          flowTrack.querySelectorAll(`.tool-float-item[data-ti="${tiStr}"] ${field === 'name' ? 'h3' : 'p'}`).forEach(n => {
+            applyFontToEl(n, val);
+          });
+        }
+        saveOverrides();
+        showToast(`🔤 เปลี่ยนฟอนต์เป็น ${CMS_FONT_LABEL[val] || val} แล้ว`);
+      });
       undoFieldBtn.addEventListener('click', () => {
         if (!activeEditable) return;
         const effKey = getEffectiveKeyForEl(activeEditable);
         delete overrides[effKey];
+        delete overrides['font::' + effKey];
+        applyFontToEl(activeEditable, '');
+        fontSelect.value = '';
         activeEditable.innerHTML = activeEditable.dataset.cmsDefault;
         activeEditable.classList.remove('cms-has-override', 'cms-dirty');
         if (effKey.startsWith('tool-')) {
           const [, tiStr, field] = effKey.split('-');
           flowTrack.querySelectorAll(`.tool-float-item[data-ti="${tiStr}"] ${field === 'name' ? 'h3' : 'p'}`).forEach(n => {
             n.innerHTML = activeEditable.dataset.cmsDefault;
+            applyFontToEl(n, '');
             n.classList.remove('cms-has-override', 'cms-dirty');
           });
         }
         saveOverrides();
-        showToast('↶ คืนค่าข้อความเดิมของช่องนี้แล้ว');
+        showToast('↶ คืนค่าข้อความและฟอนต์เดิมของช่องนี้แล้ว');
       });
 
       toggleEditBtn.addEventListener('click', () => setEditMode(!isEditing));
