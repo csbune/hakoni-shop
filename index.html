@@ -2863,6 +2863,38 @@
       margin-top: 12px;
     }
     .admin-auth-actions .btn { flex: 1; min-height: 44px; padding: 0 14px; font-size: 14px; }
+    .admin-gh-steps {
+      margin: 0 0 14px;
+      padding: 10px 12px 10px 26px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .admin-gh-steps a { color: var(--vermilion); font-weight: 600; }
+    .admin-gh-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-gh-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .admin-gh-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9E9B95;
+    }
+    .admin-gh-dot.ok { background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
 
     .admin-bar {
       position: fixed;
@@ -3750,6 +3782,38 @@
     </form>
   </dialog>
 
+  <!-- GITHUB AUTO-PUBLISH TOKEN MODAL -->
+  <dialog class="admin-auth-dlg" id="adminGhDlg" style="width:min(94vw,440px);" aria-labelledby="adminGhTitle">
+    <span class="admin-auth-badge">🚀 เชื่อมต่อ GitHub Auto-Publish</span>
+    <h3 id="adminGhTitle">ตั้งค่าอัปเดตลง Git อัตโนมัติ</h3>
+    <p style="margin-bottom:10px;">ใส่ GitHub Token ครั้งเดียวในเครื่องนี้ เพื่อให้กดปุ่ม <strong>🚀 อัปขึ้นเว็บจริง</strong> แล้ว commit ลง GitHub Pages ทันที</p>
+    <ol class="admin-gh-steps">
+      <li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">สร้าง Fine-Grained Token ↗</a></li>
+      <li>เลือก <strong>Only select repositories → hakoni-shop</strong></li>
+      <li>เปิดสิทธิ์ <strong>Contents → Read and write</strong> แล้วกด Generate token มาวางด้านล่าง</li>
+    </ol>
+    <form id="adminGhForm" autocomplete="off">
+      <label class="admin-gh-lbl" for="ghTokenInput">GitHub Personal Access Token (เก็บเฉพาะในเครื่องนี้)</label>
+      <input type="password" class="admin-auth-input" id="ghTokenInput" placeholder="github_pat_..." required>
+      <div class="admin-gh-row">
+        <div>
+          <label class="admin-gh-lbl" for="ghRepoInput">Repository</label>
+          <input type="text" class="admin-auth-input" id="ghRepoInput" value="csbune/hakoni-shop" style="height:40px;font-size:13.5px;">
+        </div>
+        <div>
+          <label class="admin-gh-lbl" for="ghBranchInput">Branch</label>
+          <input type="text" class="admin-auth-input" id="ghBranchInput" value="main" style="height:40px;font-size:13.5px;">
+        </div>
+      </div>
+      <div class="admin-auth-err" id="adminGhErr" role="alert"></div>
+      <div class="admin-auth-actions">
+        <button type="button" class="btn btn-outline" id="adminGhClearBtn" style="flex:0.7;">ลบ Token</button>
+        <button type="button" class="btn btn-outline" id="adminGhCancelBtn" style="flex:0.65;">ปิด</button>
+        <button type="submit" class="btn btn-primary" id="adminGhSaveBtn">บันทึก &amp; เชื่อมต่อ</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- FLOATING ADMIN COPY EDITOR TOOLBAR -->
   <div class="admin-bar" id="adminBar" role="region" aria-label="แถบเครื่องมือแอดมินแก้ไขข้อความ">
     <div class="admin-bar-grp">
@@ -3760,13 +3824,15 @@
       <button type="button" class="admin-btn" id="adminUndoFieldBtn" disabled title="คืนค่าข้อความเดิมเฉพาะช่องที่เลือก">↶ คืนค่าช่องนี้</button>
     </div>
     <div class="admin-bar-grp">
-      <button type="button" class="admin-btn" id="adminCopyBtn" title="คัดลอกรายการคำที่แก้ไขทั้งหมด (วางส่งให้ทีมอัปเดตได้ทันที)">📋 คัดลอกคำที่แก้</button>
-      <button type="button" class="admin-btn is-primary" id="adminExportHtmlBtn" title="ดาวน์โหลดไฟล์ index.html ที่มีคำที่แก้ฝังไว้พร้อมอัปขึ้นเว็บจริง">💾 บันทึก HTML</button>
+      <button type="button" class="admin-btn is-primary" id="adminPublishBtn" title="Commit & Push คำที่แก้ทั้งหมดขึ้น GitHub Pages อัตโนมัติ">🚀 อัปขึ้นเว็บจริง</button>
+      <button type="button" class="admin-btn" id="adminGhCfgBtn" title="ตั้งค่า GitHub Token สำหรับอัปโหลดอัตโนมัติ"><span class="admin-gh-dot" id="adminGhDot"></span>⚙️ Git</button>
+      <button type="button" class="admin-btn" id="adminCopyBtn" title="คัดลอกรายการคำที่แก้ไขทั้งหมด">📋 คัดลอก</button>
+      <button type="button" class="admin-btn" id="adminExportHtmlBtn" title="ดาวน์โหลดไฟล์ index.html สำรอง">💾 HTML</button>
       <button type="button" class="admin-btn is-danger" id="adminResetAllBtn" title="ล้างคำที่แก้ไขทั้งหมดกลับเป็นต้นฉบับ">↺ รีเซ็ต</button>
       <button type="button" class="admin-btn" id="adminExitBtn" title="ออกจากโหมดแอดมิน">✕ ออก</button>
     </div>
     <div class="admin-tip-line">
-      <span id="adminActiveHint">คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ · กด <strong>Enter</strong> เพื่อแบ่งบรรทัด · กด <strong>Spacebar</strong> เพื่อเว้นวรรคเพิ่ม (บันทึกอัตโนมัติในเครื่องนี้)</span>
+      <span id="adminActiveHint">คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ · กด <strong>Enter</strong> เพื่อแบ่งบรรทัด · กด <strong>Spacebar</strong> เพื่อเว้นวรรคเพิ่ม · กด <strong>🚀 อัปขึ้นเว็บจริง</strong> เพื่ออัปลง GitHub อัตโนมัติ</span>
     </div>
   </div>
 
@@ -5407,12 +5473,26 @@
       const ADMIN_PASS = 'admin1234';
       const STORAGE_KEY = 'hakoni_cms_overrides_v1';
       const AUTH_KEY = 'hakoni_admin_auth_v1';
+      const GH_TOKEN_KEY = 'hakoni_gh_token_v1';
+      const GH_CFG_KEY = 'hakoni_gh_cfg_v1';
 
       const authDlg = document.getElementById('adminAuthDlg');
       const authForm = document.getElementById('adminAuthForm');
       const pwdInput = document.getElementById('adminPwdInput');
       const authErr = document.getElementById('adminAuthErr');
       const authCancel = document.getElementById('adminAuthCancel');
+      const ghDlg = document.getElementById('adminGhDlg');
+      const ghForm = document.getElementById('adminGhForm');
+      const ghTokenInput = document.getElementById('ghTokenInput');
+      const ghRepoInput = document.getElementById('ghRepoInput');
+      const ghBranchInput = document.getElementById('ghBranchInput');
+      const ghErr = document.getElementById('adminGhErr');
+      const ghSaveBtn = document.getElementById('adminGhSaveBtn');
+      const ghClearBtn = document.getElementById('adminGhClearBtn');
+      const ghCancelBtn = document.getElementById('adminGhCancelBtn');
+      const publishBtn = document.getElementById('adminPublishBtn');
+      const ghCfgBtn = document.getElementById('adminGhCfgBtn');
+      const ghDot = document.getElementById('adminGhDot');
       const adminBar = document.getElementById('adminBar');
       const countEl = document.getElementById('adminChangedCount');
       const toggleEditBtn = document.getElementById('adminToggleEditBtn');
@@ -5489,7 +5569,7 @@
       const editableEls = [];
 
       function registerEl(el, forcedKey) {
-        if (!el || el.closest('#adminBar, #adminAuthDlg, #cartDrawer, #toolDlg, #toast')) return;
+        if (!el || el.closest('#adminBar, #adminAuthDlg, #adminGhDlg, #cartDrawer, #toolDlg, #toast')) return;
         if (el.dataset.cmsKey && keyMap.has(el.dataset.cmsKey)) return;
         // Skip elements that wrap interactive/media children like svg, canvas, video, img, button
         if (!forcedKey && el.querySelector('svg, canvas, video, img, button, input')) return;
@@ -5764,7 +5844,7 @@
       // Intercept clicks inside editable text while editing so links/buttons/accordions/videos don't jump!
       document.addEventListener('click', e => {
         if (!isEditing) return;
-        if (e.target.closest('#adminBar, #adminAuthDlg')) return;
+        if (e.target.closest('#adminBar, #adminAuthDlg, #adminGhDlg')) return;
         const ed = e.target.closest('[data-cms-key]');
         if (ed) {
           e.preventDefault();
@@ -5850,6 +5930,164 @@
         }
       });
 
+      // UTF-8 safe Base64 helpers for GitHub Contents API (handles Thai text & emoji with zero corruption!)
+      function b64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+      function utf8ToB64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(bin);
+      }
+
+      function getGhConfig() {
+        let token = '', repo = 'csbune/hakoni-shop', branch = 'main';
+        try {
+          token = localStorage.getItem(GH_TOKEN_KEY) || '';
+          const cfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+          if (cfg.repo) repo = cfg.repo;
+          if (cfg.branch) branch = cfg.branch;
+        } catch (_) {}
+        return { token, repo, branch };
+      }
+
+      function refreshGhStatusUI() {
+        const { token } = getGhConfig();
+        if (ghDot) ghDot.classList.toggle('ok', Boolean(token));
+      }
+
+      function openGhModal(errText = '') {
+        const { token, repo, branch } = getGhConfig();
+        ghTokenInput.value = token;
+        ghRepoInput.value = repo;
+        ghBranchInput.value = branch;
+        ghErr.textContent = errText;
+        if (!ghDlg.open) ghDlg.showModal();
+        setTimeout(() => ghTokenInput.focus(), 60);
+      }
+
+      async function publishToGitHub() {
+        const { token, repo, branch } = getGhConfig();
+        if (!token) {
+          openGhModal('กรุณาใส่ GitHub Token ก่อนอัปเดตขึ้นเว็บจริงครับ');
+          return;
+        }
+        const origLabel = publishBtn.textContent;
+        publishBtn.disabled = true;
+        publishBtn.textContent = '⏳ กำลังอัปขึ้น Git...';
+        activeHint.innerHTML = `กำลังดึงไฟล์ล่าสุดจาก <strong>${repo} (${branch})</strong> และบันทึกคำที่แก้ไข...`;
+
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/index.html`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+
+        try {
+          // 1) Fetch latest live index.html + SHA from GitHub
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+          if (getRes.status === 401 || getRes.status === 403) {
+            throw new Error('AUTH_ERR:Token ไม่ถูกต้องหรือไม่มีสิทธิ์ Contents (Read and write)');
+          }
+          if (!getRes.ok) {
+            throw new Error(`ดึงไฟล์จาก GitHub ไม่สำเร็จ (HTTP ${getRes.status})`);
+          }
+          const fileData = await getRes.json();
+          const currentHtml = b64ToUtf8(fileData.content);
+
+          // 2) Bake current overrides cleanly into #hakoniCmsBuiltIn
+          const safeJson = JSON.stringify(overrides, null, 2).replace(/<\/script/gi, '<\\/script');
+          const tagRe = /(<script id="hakoniCmsBuiltIn" type="application\/json">)[\s\S]*?(<\/script>)/;
+          if (!tagRe.test(currentHtml)) {
+            throw new Error('ไม่พบแท็ก hakoniCmsBuiltIn ในไฟล์บน GitHub (กรุณาอัปเดตหน้าเว็บก่อน)');
+          }
+          const updatedHtml = currentHtml.replace(tagRe, `$1\n${safeJson}\n  $2`);
+
+          // 3) Commit & push updated index.html directly to GitHub!
+          const count = Object.keys(overrides).length;
+          const nowStr = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }).slice(0, 16);
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+            body: JSON.stringify({
+              message: `Admin copy update (${count} edits · ${nowStr})`,
+              content: utf8ToB64(updatedHtml),
+              sha: fileData.sha,
+              branch
+            })
+          });
+          if (putRes.status === 401 || putRes.status === 403) {
+            throw new Error('AUTH_ERR:Token ไม่มีสิทธิ์เขียนไฟล์ (ต้องเปิด Contents → Read and write)');
+          }
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `อัปโหลดไม่สำเร็จ (HTTP ${putRes.status})`);
+          }
+          const putData = await putRes.json();
+          const shortSha = (putData.commit && putData.commit.sha) ? putData.commit.sha.slice(0, 7) : 'ok';
+          activeHint.innerHTML = `✅ <strong>อัปลง GitHub สำเร็จ!</strong> (commit <code>${shortSha}</code>) — เว็บจริงจะอัปเดตให้ลูกค้าทุกคนเห็นภายใน ~20 วินาที`;
+          showToast(`✓ อัปขึ้น GitHub แล้ว (${shortSha}) · รอ ~20 วิ`);
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err);
+          if (msg.startsWith('AUTH_ERR:')) {
+            openGhModal(msg.replace('AUTH_ERR:', ''));
+          } else {
+            activeHint.innerHTML = `⚠️ อัปขึ้น GitHub ไม่สำเร็จ: ${msg}`;
+            showToast('⚠️ อัปขึ้น Git ไม่สำเร็จ ลองตรวจ Token ครับ');
+          }
+        } finally {
+          publishBtn.disabled = false;
+          publishBtn.textContent = origLabel;
+        }
+      }
+
+      publishBtn.addEventListener('click', publishToGitHub);
+      ghCfgBtn.addEventListener('click', () => openGhModal(''));
+      ghCancelBtn.addEventListener('click', () => ghDlg.close());
+      ghClearBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(GH_TOKEN_KEY); } catch (_) {}
+        ghTokenInput.value = '';
+        refreshGhStatusUI();
+        ghErr.textContent = '';
+        showToast('ลบ GitHub Token ออกจากเครื่องนี้แล้ว');
+      });
+
+      ghForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const token = ghTokenInput.value.trim();
+        const repo = (ghRepoInput.value.trim() || 'csbune/hakoni-shop').replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '');
+        const branch = ghBranchInput.value.trim() || 'main';
+        if (!token) { ghErr.textContent = 'กรุณาวาง GitHub Token ครับ'; return; }
+        ghErr.textContent = '';
+        ghSaveBtn.disabled = true;
+        ghSaveBtn.textContent = 'กำลังทดสอบ...';
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}/contents/index.html?ref=${encodeURIComponent(branch)}`, {
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'Token ไม่ถูกต้องหรือไม่มีสิทธิ์เข้าถึง repo นี้' : `ไม่พบไฟล์ใน repo (HTTP ${res.status})`);
+          localStorage.setItem(GH_TOKEN_KEY, token);
+          localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repo, branch }));
+          refreshGhStatusUI();
+          ghDlg.close();
+          showToast('✓ เชื่อมต่อ GitHub สำเร็จ! กด 🚀 อัปขึ้นเว็บจริงได้เลย');
+        } catch (err) {
+          ghErr.textContent = String(err && err.message ? err.message : err);
+        } finally {
+          ghSaveBtn.disabled = false;
+          ghSaveBtn.textContent = 'บันทึก & เชื่อมต่อ';
+        }
+      });
+
       // Download self-contained index.html with all edited copy baked right into #hakoniCmsBuiltIn!
       exportHtmlBtn.addEventListener('click', () => {
         fetch(window.location.href.split('#')[0], { cache: 'no-store' })
@@ -5914,6 +6152,7 @@
 
       // Apply any saved/baked overrides immediately on load, then check #admin trigger
       applyAllOverrides();
+      refreshGhStatusUI();
       window.addEventListener('hashchange', checkAdminTrigger);
       checkAdminTrigger();
     })();
