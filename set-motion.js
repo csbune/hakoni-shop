@@ -1,7 +1,7 @@
 // Set cards: tap the toy picture to play its motion once (spec: hakoni/web/shop-motion/SPEC.md)
 (() => {
   const TOY = { starter: ['dino', 'starter'], builder: ['shop', 'builder'], racer: ['truck', 'racer'] };
-  const V = 'assets/motion/v/', Q = '?v=20261213m', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const V = 'assets/motion/v/', Q = '?v=20261213n', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
     box: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
