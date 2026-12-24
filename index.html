@@ -306,6 +306,8 @@
        1. TOP UTILITY STRIP + CLEAN JAPANESE PAPER HEADER
        ======================================================= */
     .top-strip {
+      /* Hidden, not deleted: its texts hold the first saved-text slots, matched by position */
+      display: none;
       background: var(--paper-tint);
       border-bottom: 1px solid var(--rule);
       font-size: var(--fs-small);
@@ -463,22 +465,24 @@
       position: relative;
       overflow: hidden;
     }
-    .hero .wrap { max-width: 1240px; }
+    .hero .wrap { max-width: var(--max); }
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.90fr 1.38fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
       gap: clamp(14px, 2vw, 24px);
-      align-items: center;
+      align-items: start;
     }
     .hero-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 15px;
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: center;
+      justify-items: start;
+      column-gap: 26px;
       position: relative;
       z-index: 2;
     }
     .hero-kicker {
+      order: 5; grid-column: 1 / -1; margin-top: 49px; line-height: 1.3;
       font-size: var(--fs-hand);
       color: var(--vermilion);
     }
@@ -488,7 +492,9 @@
       .hero-kicker .hk-dash { display: none; }
       .hero-kicker .hk-br { display: inline; }
     }
+    /* Shown order is set here; the HTML order must stay, saved page text is matched by position */
     .hero-copy h1 {
+      order: 1; grid-column: 1 / -1;
       font-size: var(--fs-hero);
       font-weight: 600;
       line-height: 1.24;
@@ -497,27 +503,25 @@
     .hero-lead {
       font-size: var(--fs-lead);
       color: var(--muted);
-      max-width: 44ch;
+      order: 3; grid-column: 1 / -1; margin-top: 22px; white-space: nowrap !important; /* beats the editor's pre-wrap */
       line-height: 1.68;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 6px;
-    }
+    /* The two links sit apart: the button under the lead, the text link beside the ticks */
+    .hero-actions { display: contents; }
+    .hero-actions .btn-primary { order: 4; grid-column: 1 / -1; margin-top: 34px; }
     .hero-actions .btn { min-height: 50px; padding: 0 26px; font-size: 15.5px; }
+    .hero-actions .btn-outline { min-height: 44px; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--ink-2); font-weight: 500; font-size: 14.5px; white-space: nowrap !important;
+      order: 7; margin-top: 11px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 6px; }
 
     .hero-trust {
-      display: flex;
+      order: 6; display: flex;
       flex-wrap: wrap;
       gap: 8px 18px;
-      padding-top: 6px;
+      margin-top: 11px;
       font-size: var(--fs-small);
       color: var(--muted);
     }
-    .hero-trust .baht { font-size: 0.9em; }
+    .hero-trust > span:nth-child(2) { display: none; } .hero-trust .baht { font-size: 0.9em; }
     .hero-trust span { display: inline-flex; align-items: center; gap: 5px; }
     .hero-trust strong { font-family: var(--price-font); font-weight: 700; color: var(--ink); }
 
@@ -528,9 +532,12 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      width: 108%;
-      margin-right: -40px;
-      padding: 12px 0 10px;
+      /* Bune's reference, 25 Dec: the collage runs past the menu line on the right */
+      --in: clamp(0px, 20vw - 165px, 49px);
+      --out: min(48px, 3.3vw);
+      width: calc(100% + var(--in) + var(--out));
+      margin: -10px 0 0 calc(-1 * var(--in));
+      padding: 0;
     }
     .hero-crayon-blob {
       position: absolute;
@@ -599,14 +606,6 @@
       background: radial-gradient(circle at 100% 100%, transparent calc(var(--gap) - 0.5px), var(--sage-bg) var(--gap));
       pointer-events: none;
     }
-    .sage-screw {
-      order: 1;
-      flex: none;
-      width: 45px;
-      height: auto;
-      margin: 0 calc(35px - clamp(40px, 4.9vw, 70px)) 0 auto;
-      pointer-events: none;
-    }
     .sage-pillar {
       position: relative;
       z-index: 2;
@@ -620,13 +619,12 @@
       align-items: center;
       justify-content: center;
     }
-    .sage-copy { max-width: 690px; padding-top: 77px; }
+    .sage-copy { max-width: 690px; padding-top: 21px; }
     .sage-top-row {
       display: flex;
       align-items: center;
-      gap: 1px;
-      position: absolute;
-      inset: 33px clamp(40px, 4.9vw, 70px) auto calc(var(--gap) + clamp(38px, 3.7vw, 53px) + 1px);
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .sage-pill {
       display: inline-flex; align-items: center; height: 37px;
@@ -1552,9 +1550,9 @@
       border-radius: var(--r-pill);
     }
     .best-stamp {
-      font-family: var(--hand-note);
-      text-shadow: var(--hand-note-ink);
-      font-size: 15.5px;
+      font-family: var(--hand-hl); /* iannnnnDVD has no visible ำ circle: "แนะนำ" showed as "แนะนา" */
+      text-shadow: none;
+      font-size: 16px;
       color: var(--vermilion);
       background: var(--vermilion-soft);
       padding: 2px 10px;
@@ -2630,7 +2628,6 @@
       .safety-l-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
       .sage-arm { grid-column: 1; margin: 0; border-radius: var(--r) var(--r) 0 0; padding: 28px var(--gut) 18px; min-width: 0; }
       .sage-arm::after, .reels-notch::after { display: none; }
-      .sage-screw { width: min(45px, 12vw); margin-right: 0; }
       .sage-copy { padding-top: 0; }
       .sage-top-row { position: static; flex-wrap: wrap; margin-bottom: 16px; } .sage-pill { font-size: clamp(13px, 3.6vw, 15px); padding: 0 clamp(10px, 2.9vw, 16px); } .sage-badge-dot { width: clamp(33px, 9.6vw, 42px); height: clamp(33px, 9.6vw, 42px); }
       .sage-pillar { grid-row: 2; margin: -1px 0 0; border-radius: 0 0 var(--curve) var(--curve); padding: 0 var(--gut) 26px; min-width: 0; }
@@ -2642,8 +2639,14 @@
       .reels-stage .reels-nav-row { padding: 0 var(--gut); }
     }
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-      .hero-copy { min-width: 0; }
+      .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+      .hero-copy { display: contents; } .hero-collage-cutout { order: 2; width: 100%; margin: 0; }
+      .hero-copy h1, .hero-lead, .hero-kicker { text-align: center; }
+      .hero-lead { margin: 0; font-size: min(var(--fs-lead), calc((100vw - 2 * var(--gut)) / 23)); }
+      .hero-actions .btn-primary, .hero-trust { margin: 0; }
+      .hero-trust { justify-content: center; }
+      .hero-actions .btn-outline { align-self: center; margin: -8px 0 0; }
+      .hero-kicker { margin: 6px 0 0; }
       .kid-gallery { grid-template-columns: minmax(0, 1fr); }
       .why-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .why-loop::before { display: none; }
@@ -2660,8 +2663,6 @@
       .top-strip { font-size: var(--fs-label); padding: 7px 12px; }
       .hero { padding-top: 20px; }
       .hero-copy h1 { font-size: var(--fs-hero); }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { flex: 1; min-width: 140px; padding: 0 14px; }
       .hero-collage-cutout { width: 100%; margin: 0; padding: 6px 0; }
       .hero-collage-cutout img { max-width: 100%; }
       /* Focused Mobile Reels: Clear focal card + generous ~48px next-card right peek + strictly 0px left sliver! */
@@ -3084,7 +3085,7 @@
             </span>
           </h1>
           <p class="hero-lead">
-            ชวนลูก วางจอ นั่งลงกับพื้น แล้วทำจินตนาการให้เป็นจริง <br>สร้างจรวด ชุดอวกาศ บ้านหลังใหญ่ หรือรถแข่งก็ทำได้
+            ชวนลูกวางจอ นั่งลงกับพื้น แล้วทำให้จินตนาการเป็นจริง
           </p>
           <div class="hero-actions">
             <a href="#sets" class="btn btn-primary">เลือกชุดของเล่น ↓</a>
@@ -3103,7 +3104,7 @@
         </a>
       </div>
 
-      <div class="roller-indent" style="margin-top:clamp(24px,3.6vw,40px);" aria-hidden="true"><div class="roller-slots"></div></div>
+      <div class="roller-indent" style="margin-top:13px;" aria-hidden="true"><div class="roller-slots"></div></div>
     </div>
   </section>
 
@@ -3114,7 +3115,6 @@
         <div class="sage-arm">
           <div class="sage-copy">
             <div class="sage-top-row">
-              <img src="assets/own/safety-screw-closed.webp" class="sage-screw" alt="" aria-hidden="true" width="240" height="204">
               <span class="sage-pill">ลูกลงมือทำ พ่อแม่ช่วยซัพพอร์ต</span>
               <div class="sage-badges" aria-label="เหมาะสำหรับอายุ 5 ปีขึ้นไป วัสดุ ABS">
                 <span class="sage-badge-dot" style="background:#1C1B1A;">5+</span>
@@ -3695,7 +3695,7 @@
           <ul>
             <li><a href="https://m.me/hakoni.th" target="_blank" rel="noopener">สั่งซื้อผ่าน Facebook Messenger →</a></li>
             <li><a href="https://www.facebook.com/hakoni.th" target="_blank" rel="noopener">เพจ Facebook: hakoni.th</a></li>
-            <li>พรีออเดอร์ล็อตแรก ได้ของประมาณ 14–20 วันหลังโอน · ส่งฟรีทุกชุด</li>
+            <li style="display:none">พรีออเดอร์ล็อตแรก ได้ของประมาณ 14–20 วันหลังโอน · ส่งฟรีทุกชุด</li>
             <li>เปลี่ยนใจก่อนส่ง คืนเงินเต็มจำนวน</li>
           </ul>
         </div>
@@ -3759,8 +3759,8 @@
   <!-- BAKED-IN COPY OVERRIDES (Exported from /#admin editor — applied automatically for all visitors!) -->
   <script id="hakoniCmsBuiltIn" type="application/json">
 {
-  "copy-13": "ตัด · พับ · ขันสกรู<br>อุปกรณ์สำหรับนักประดิษฐ์ตัวน้อย &nbsp;🤏",
-  "copy-14": "<br>ชวนลูก วางจอ นั่งลงกับพื้น แล้วทำจินตนาการให้เป็นจริง <br>สร้างจรวด ชุดอวกาศ บ้านหลังใหญ่ หรือรถแข่งก็ทำได้<br> 📦 🪄✨ 🚗 ",
+  "copy-13": "ตัด · พับ · ขันสกรู<br>อุปกรณ์สำหรับนักประดิษฐ์ตัวน้อย",
+  "copy-14": "ชวนลูกวางจอ นั่งลงกับพื้น แล้วทำให้จินตนาการเป็นจริง",
   "copy-18": "✓ ใช้เวลาร่วมกับลูก",
   "copy-16": "▶ ดูไอเดียจากกล่อง",
   "copy-25": "รวมไอเดียที่เด็กๆ ตัด พับ และประกอบขึ้นเองจากกล่องพัสดุ ทั้งปีกอวกาศ จรวด เกมเล่นจริง บ้านหลังใหญ่ และอีกมากมาย",
@@ -3859,7 +3859,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="hakoni-kit.js"></script>
-  <script src="hakoni3d.js"></script>
+  <script src="hakoni3d.js?v=20261225a"></script>
 
   <script>
   (() => {

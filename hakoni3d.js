@@ -540,8 +540,8 @@ window.make3D = function (host, opts) {
         .to(labels.map(l => l.material), { opacity: 1, duration: 0.3 }, at + 1.1);
     },
     (tl, at) => {
-      tl.to(labels.map(l => l.material), { opacity: 0, duration: 0.3 }, at)
-        .to(cam, { a: 1.1, e: 0.55, r: 12, ty: 0.6, tx: 0, tz: 0, duration: 1.2, ease: 'power2.inOut' }, at);
+      tl.to(labels.map(l => l.material), { opacity: 0, duration: 0.3 }, at);
+      if (!opts.build) tl.to(cam, { a: 1.1, e: 0.55, r: 12, ty: 0.6, tx: 0, tz: 0, duration: 1.2, ease: 'power2.inOut' }, at);
       fold.forEach((f, i) => tl.to(f.pv.rotation, { [f.ax]: f.to, duration: 0.7, ease: 'power2.inOut' }, at + 0.3 + i * 0.25));
       // the top panel swings open with its wall (stays level, like an open box flap) until step 3 closes it
       tl.to(lidHinge.rotation, { x: -PI / 2, duration: 0.7, ease: 'power2.inOut' }, at + 0.3);
@@ -641,13 +641,14 @@ window.make3D = function (host, opts) {
   // the two leaves lie closer together than when mounted; they spread back while the box folds
   const hingeKids = hinge.children.map(c => [c, c.position.z]);
   hingeKids.forEach(([c, z]) => { c.position.z = z * 0.55; });
-  Object.assign(cam, { a: 1.25, e: 0.95, r: portrait ? 24 : 16.5, ty: 0, tx: portrait ? 0.3 : -0.15, tz: portrait ? 1.3 : 1.45 });
+  Object.assign(cam, { a: 1.25, e: portrait ? 0.95 : 0.9, r: portrait ? 24 : 19, ty: 0, tx: portrait ? 0.3 : -0.15, tz: portrait ? 1.3 : 0.95 });
   render();
   const at2 = (fns, gap) => (tl, at) => fns.forEach((f, i) => f(tl, at + i * gap));
   return {
     render,
     steps: [
-      (tl, at) => { steps[4](tl, at); hingeKids.forEach(([c, z]) => tl.to(c.position, { z, duration: 0.6, ease: 'power1.inOut' }, at)); tl.to(cam, { tx: 0, ty: 0.55, tz: 0, duration: 1, ease: 'power1.inOut' }, at); },
+      // the camera waits for the first folds: moving it earlier slides the still-flat sheet down the screen
+      (tl, at) => { steps[4](tl, at); hingeKids.forEach(([c, z]) => tl.to(c.position, { z, duration: 0.6, ease: 'power1.inOut' }, at)); tl.to(cam, { a: 1.1, e: 0.55, r: 12, tx: 0, ty: 0.55, tz: 0, duration: 1.3, ease: 'sine.inOut' }, at + 0.45); },
       steps[5],
       at2([steps[6], steps[7], steps[8]], 2.4),
       at2([steps[9], steps[10]], 2.2)
